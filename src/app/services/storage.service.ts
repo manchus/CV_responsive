@@ -1,41 +1,25 @@
-import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import {
-  getStorage,
-} from 'firebase/storage';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { backendUrl } from '../../environments/environment';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class StorageService {
-  constructor(private http: HttpClient) {}
-
-  private apiUrl = backendUrl + '/api';
-
-  private storage = getStorage();
+  private http = inject(HttpClient);
+  private readonly apiUrl = environment.backendUrl;
 
   uploadImage(file: File): Observable<string> {
     const formData = new FormData();
-
     formData.append('file', file);
-    const headers = new HttpHeaders({
-      'ngrok-skip-browser-warning': 'true',
-    });
 
-    return this.http.post(backendUrl + '/upload', formData, {
-      headers,
+    return this.http.post(`${this.apiUrl}/upload`, formData, {
       responseType: 'text',
     });
   }
 
   sendData(data: any) {
-    const headers = new HttpHeaders({
-      'ngrok-skip-browser-warning': 'true', // this skips the warning page
-      'Content-Type': 'application/json',
-    });
-
-    return this.http.post(`${this.apiUrl}/your-endpoint`, data, { headers });
+    return this.http.post(`${this.apiUrl}/api/your-endpoint`, data);
   }
 }

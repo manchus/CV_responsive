@@ -1,10 +1,11 @@
 {
-  "entry":"As a professional, I’ve had the opportunity to work in various roles, developing a broad and integrated skill set. However, when specialization is needed, you can explore how I applied my skills specifically in the roles of developer, data analyst, and technical support lead.",
+  "entry":"I build web applications, turn data into reports, and help users resolve technical issues. Select a profile to explore my experience as a Full Stack Developer, Data Analyst, IT Support Specialist, or Application Support Analyst.",
   "profile": "Profile",
   "profiles":{
   "dev": "Full Stack Developer",
-  "db": "Database Analyst",
-  "tech": "Technical Support"
+  "db": "Data Analyst",
+  "tech": "IT Support Specialist",
+  "appsupport": "Application Support Analyst"
   },
   "skills": "Skills",
   "experience": "Experience",
@@ -24,7 +25,9 @@
     "desc": "Dashboard Desc"
   },
   "assistantIA": "Germán's assistant",
-  "writingIA": "Writing"
+  "writingIA": "Writing",
+  "firstIA": "Hello, how can I assist you?",
+  "questionIA": "Ask me anything about German..."
 }
 
 

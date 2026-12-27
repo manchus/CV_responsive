@@ -8,9 +8,15 @@
     </h2>-->
     <h3 class="title3">{{'profile'  | transloco }} &nbsp;&nbsp;
       <span>
-            <button class="profile-button" title="Developper" (click)="updateProfil('dev')"><i class="fa-solid fa-code"></i></button>&nbsp;
-            <button class="profile-button" title="Database" (click)="updateProfil('db')"><i class="fa-solid fa-database"></i></button>&nbsp;
-            <button class="profile-button" title="Support" (click)="updateProfil('tech')"><i class="fa-solid fa-screwdriver-wrench"></i></button>
+        @for (option of profileOptions; track option.key) {
+          <button type="button" class="profile-button"
+                  [title]="positionTitles[option.key] | transloco"
+                  [attr.aria-label]="positionTitles[option.key] | transloco"
+                  [attr.aria-pressed]="profSelected === option.key"
+                  (click)="updateProfil(option.key)">
+            <i class="fa-solid" [ngClass]="option.icon" aria-hidden="true"></i>
+          </button>&nbsp;
+        }
       </span>
     </h3>
 <h2 class="title2">{{ positionTitles[profSelected]  | transloco}} &nbsp;</h2>
@@ -93,13 +99,21 @@
   <div class="about interest">
     <h2 class="title2">Interests</h2>
     <ul class="list-inline">
-      <li><i class="fa fa-book" aria-hidden="true"></i> Reading</li>
-      <li><i class="fa fa-cutlery" aria-hidden="true"></i> Cooking</li>
-      <li><i class="fa fa-language" aria-hidden="true"></i> Language</li>
+      <li><i class="fa-solid fa-book" aria-hidden="true"></i> Reading</li>
+      <li><i class="fa-solid fa-utensils" aria-hidden="true"></i> Cooking</li>
+      <li><i class="fa-solid fa-language" aria-hidden="true"></i> Language</li>
     </ul>
   </div>
   <div class="text-center">
-      <button title="Generate PDF" class="pdf-button h1"  (click)="generatePDF()"> <i class="fa-solid fa-file-pdf"></i></button>
+    <button
+      type="button"
+      title="Generate PDF"
+      class="pdf-button h1"
+      [disabled]="isGeneratingPdf"
+      (click)="generatePDF()"
+    >
+      <i class="fa-solid" [ngClass]="isGeneratingPdf ? 'fa-spinner fa-spin' : 'fa-file-pdf'"></i>
+    </button>
   </div>
 
 </div>

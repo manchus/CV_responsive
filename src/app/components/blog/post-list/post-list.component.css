@@ -1,7 +1,9 @@
 .main-list{
   color: var(--text-color-primary);
-  padding: var(--spacing-unit);
-  width: 90%;
+  padding: var(--spacing-unit) clamp(var(--spacing-unit), 3vw, calc(var(--spacing-unit) * 3));
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
 }
 
 .bg-card{
@@ -40,7 +42,6 @@
 }
 
 .search-input:focus {
-  width: 280px;
   border-color: var(--primary-color);
 }
 
@@ -54,4 +55,10 @@
 
 button{
   margin: var(--spacing-unit);
+}
+
+@media (max-width: 575.98px) {
+  .search-container { width: min(100%, 320px); }
+  .card-body { padding: 1rem; }
+  button { margin: var(--spacing-unit) var(--spacing-unit) var(--spacing-unit) 0; }
 }

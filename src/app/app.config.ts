@@ -1,16 +1,19 @@
-import {  APP_INITIALIZER, ApplicationConfig,  isDevMode, provideZoneChangeDetection} from '@angular/core';
-
+import {
+  APP_INITIALIZER,
+  ApplicationConfig,
+  isDevMode,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
+import { getAuth, provideAuth } from '@angular/fire/auth';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
-import { getDatabase, provideDatabase } from '@angular/fire/database';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { TranslocoService, provideTransloco } from '@jsverse/transloco';
 
 import { environment } from '../environments/environment';
-
-import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
-
-import { provideHttpClient } from '@angular/common/http';
-import { TranslocoService, provideTransloco } from '@jsverse/transloco';
+import { apiInterceptor } from './interceptors/api.interceptor';
 import { TranslocoHttpLoader } from './transloco-loader';
 import { AvailableLanguages, AvailablesLanguages } from './transloco-config';
 
@@ -28,15 +31,14 @@ export function initializeTransloco(translocoService: TranslocoService) {
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideZoneChangeDetection({ eventCoalescing: true}),
+    provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([apiInterceptor])),
     provideTransloco({
       config: {
         availableLangs: AvailablesLanguages,
         defaultLang: AvailableLanguages.FR,
         reRenderOnLangChange: true,
-        //prodMode: environment.production,
         prodMode: !isDevMode(),
         fallbackLang: AvailableLanguages.FR,
         missingHandler: {
@@ -51,10 +53,8 @@ export const appConfig: ApplicationConfig = {
       deps: [TranslocoService],
       multi: true,
     },
-    provideFirebaseApp(() =>
-      initializeApp(environment.firebase)
-    ),
+    provideFirebaseApp(() => initializeApp(environment.firebase)),
+    provideAuth(() => getAuth()),
     provideFirestore(() => getFirestore()),
-   // provideDatabase(() => getDatabase()),
   ],
 };

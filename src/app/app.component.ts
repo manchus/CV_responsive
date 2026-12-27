@@ -1,49 +1,44 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SharedService } from './services/shared.service';
 
 import { LeftBarComponent } from './components/left-bar/left-bar.component';
 import { TopComponent } from './components/top/top.component';
 import { AiAgentComponent } from './components/ai-agent/ai-agent.component';
 
-
-import {
-  TranslocoModule,
-  TranslocoService,
-} from '@jsverse/transloco';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { AvailableLanguages } from './transloco-config';
-
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
-    CommonModule, RouterOutlet, LeftBarComponent, TopComponent, AiAgentComponent, TranslocoModule, FormsModule
+    CommonModule,
+    RouterOutlet,
+    LeftBarComponent,
+    TopComponent,
+    AiAgentComponent,
+    TranslocoModule,
+    FormsModule,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
-export class AppComponent  implements OnInit{
-  private transloco = inject(TranslocoService);
+export class AppComponent implements OnInit {
+  private destroyRef = inject(DestroyRef);
+  private translocoService = inject(TranslocoService);
+  private service = inject(SharedService);
 
-  constructor(
-  private readonly translocoService: TranslocoService,
-    private service: SharedService,
-  ) {}
+  currentLang: string = this.translocoService.getActiveLang();
+  isDarkMode: boolean = false;
 
-
-  currentLang: string = this.transloco.getActiveLang();
-   isDarkMode: boolean = false;
-
-  title = 'personal';
-  skills: any = [];
-  qSkills: any = [];
+  skills: any[] = [];
   currentHit: string = '';
   currentProject: string = '';
-  hits: any = [];
-  hitsProject: any = [];
+  hits: string[] = [];
   detailProject: any = {
     n: '',
     nom: '',
@@ -54,43 +49,49 @@ export class AppComponent  implements OnInit{
     description: '',
   };
 
+  public languages: { code: AvailableLanguages; name: string }[] = [
+    { code: AvailableLanguages.EN, name: 'languages.en' },
+    { code: AvailableLanguages.FR, name: 'languages.fr' },
+    { code: AvailableLanguages.ES, name: 'languages.es' },
+  ];
+
   ngOnInit() {
-    // Escuchar cambios de idioma
-    this.transloco.langChanges$.subscribe(lang => {
-      this.currentLang = lang;
-    });
+    this.translocoService.langChanges$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((lang) => {
+        this.currentLang = lang;
+      });
 
-    this.service.hitDetailNew.subscribe((event) => {
-      this.currentHit = event;
-      var words = this.currentHit.split('-');
-      this.hits = words;
-    });
-    this.service.projectDetailNew.subscribe((event) => {
-          this.currentProject = event;
-      this.service
-        .getProject('hv_' + this.transloco.getActiveLang(), this.currentProject)
-        .subscribe((res) => {
-          this.detailProject = res;
-        });
-      var wordsProject = this.currentHit;
-      this.hitsProject = wordsProject;
-    });
+    this.service.hitDetailNew
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((event) => {
+        this.currentHit = event;
+        this.hits = this.currentHit ? this.currentHit.split('-') : [];
+      });
 
-        this.initializeTheme();
+    this.service.projectDetailNew
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((event) => {
+        this.currentProject = event;
+        if (this.currentProject) {
+          this.service
+            .getProject('hv_' + this.translocoService.getActiveLang(), this.currentProject)
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe((res) => {
+              this.detailProject = res || {};
+            });
+        }
+      });
+
+    this.initializeTheme();
     this.initializeTextSize();
   }
 
-  public languajes: { code: AvailableLanguages; name: string}[] = [
-    { code: AvailableLanguages.EN, name: 'languajes.en'},
-    { code: AvailableLanguages.FR, name: 'languajes.fr'},
-    { code: AvailableLanguages.ES, name: 'languajes.es'},
-  ];
-
-
   refreshSkills() {
     this.service
-    .getSkills(this.transloco.getActiveLang())
-    .subscribe((res) => (this.skills = res));
+      .getSkills('hv_' + this.translocoService.getActiveLang())
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((res) => (this.skills = res));
   }
 
   addSkill(newSkill: string) {
@@ -105,8 +106,7 @@ export class AppComponent  implements OnInit{
     });
   }
 
-
-   initializeTheme() {
+  initializeTheme() {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'dark') {
       this.isDarkMode = true;
@@ -138,7 +138,7 @@ export class AppComponent  implements OnInit{
   }
 
   setTextSize(size: string) {
-    let fontSize = '16px'; // Default medium
+    let fontSize = '16px';
     if (size === 'sm') {
       fontSize = '14px';
     } else if (size === 'lg') {
@@ -151,5 +151,4 @@ export class AppComponent  implements OnInit{
   mnuLang(lang: string) {
     this.translocoService.setActiveLang(lang);
   }
-
 }

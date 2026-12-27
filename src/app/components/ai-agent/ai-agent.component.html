@@ -12,7 +12,10 @@
       <div *ngIf="isLoading" class="typing">{{ 'writingIA'| transloco  }}...</div>
     </div>
     <div class="chat-footer">
-      <input [(ngModel)]="query" (keyup.enter)="ask()" placeholder="Pregúntame algo...">
+      <input type="text" [(ngModel)]="query" (keyup.enter)="ask()" placeholder="{{ 'questionIA'| transloco }}" autocomplete="off">
+      <button type="button" (click)="ask()" [disabled]="!query.trim() || isLoading">
+        <i class="fas fa-paper-plane"></i>
+      </button>
     </div>
   </div>
 </div>

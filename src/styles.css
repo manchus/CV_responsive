@@ -1,6 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
-@import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
-
+/* Global styles */
 :root {
   --primary-color: #003049;
   --secondary-color: #563e7c;
@@ -33,13 +31,13 @@
 }
 
 [data-theme='dark'] {
-  --primary-color: #d62828;
-  --secondary-color: #6366f1;
+  --primary-color: #60a5fa;
+  --secondary-color: #818cf8;
   --accent-color: #f472b6;
 
-  --text-color-primary: #14213d;
+  --text-color-primary: #f1f5f9;
   --text-color-secondary: #cbd5e1;
-  --text-color-light: #1e293b;
+  --text-color-light: #f8f9fa;
 
   --bg-color-primary: #0f172a;
   --bg-color-secondary: #1e293b;
@@ -48,25 +46,32 @@
   --border-color: #334155;
 
   --left-bar-bg: #1e293b;
-  --left-bar-text: #f8f9fa;
+  --left-bar-text: #f1f5f9;
 }
 
-body{
-	background: var(--bg-color-primary);
-	background-blend-mode: multiply;
-	background-position: center;
-	background-size: cover;
-	background-repeat: no-repeat;
+body {
+  background: var(--bg-color-primary);
   color: var(--text-color-primary);
   font-size: var(--font-size-md);
 }
 
-.sidebar{
-  background-color: var(--bg-color-secondary);
-  opacity: 0.8;
-  backdrop-filter: blur(10px);
+.app-container {
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background-color: var(--left-bar-bg);
+  color: var(--left-bar-text);
+  opacity: 1;
+  z-index: 1055;
 }
 
 .sidebar .offcanvas-body {
   overflow-y: auto;
+}
+
+.text-break-word {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }

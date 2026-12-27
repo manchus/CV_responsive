@@ -55,16 +55,79 @@
   padding: 10px;
   border-top: 1px solid #eee;
   background: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .chat-footer input {
-  width: 100%;
-  padding: 8px 12px;
+  flex: 1;
+  padding: 10px 15px;
   border: 1px solid #ddd;
-  border-radius: 20px;
+  border-radius: 25px;
   outline: none;
   font-size: 14px;
+  background: #fdfdfd;
+  transition: border-color 0.2s;
 }
+
+.chat-footer input:focus {
+  border-color: #007bff;
+}
+
+.chat-footer button {
+  background: #007bff;
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+.chat-footer button:hover:not(:disabled) {
+  background: #0056b3;
+}
+
+.chat-footer button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.chat-footer button:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.chat-footer button i {
+  font-size: 16px;
+  margin-left: 2px;
+}
+
+/* Mobile responsiveness for the chat window */
+@media (max-width: 576px) {
+  .chat-window {
+    width: calc(100vw - 40px);
+    max-width: 350px;
+    height: 450px;
+    bottom: 75px;
+    right: -10px; /* Adjust if needed to fit within viewport */
+  }
+
+  .ai-floating-container {
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .chat-footer input {
+    font-size: 16px; /* Prevents auto-zoom on iOS */
+  }
+}
+
 
 .ai {
   align-self: flex-start;

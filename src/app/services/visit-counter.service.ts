@@ -1,18 +1,18 @@
 import { Injectable } from '@angular/core';
 import {
-  getFirestore,
+  Firestore,
   doc,
   getDoc,
   setDoc,
   updateDoc,
   increment,
-} from 'firebase/firestore';
+} from '@angular/fire/firestore';
 
 @Injectable({
   providedIn: 'root',
 })
 export class VisitCounterService {
-  private db = getFirestore();
+  constructor(private db: Firestore) {}
 
   async getCounter(): Promise<number> {
     const counterRef = doc(this.db, 'counters', 'visitCounter');

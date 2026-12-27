@@ -1,10 +1,11 @@
 {
-  "entry": "Como profesional, he tenido la oportunidad de desempeñarme en múltiples roles, desarrollando diversas competencias de forma integral. Sin embargo, cuando se requiere especialización, puedes explorar cómo he aplicado mis habilidades en contextos más específicos según el rol: desarrollador, analista de datos y encargado de soporte técnico.",
+  "entry": "Desarrollo aplicaciones web, convierto datos en informes y ayudo a los usuarios a resolver problemas técnicos. Selecciona un perfil para conocer mi experiencia como desarrollador full stack, analista de datos, especialista en soporte informático o analista de soporte de aplicaciones.",
   "profile": "Perfil Profesional",
   "profiles":{
   "dev": "Desarrollador Full Stack",
-  "db": " Analista de Bases de Datos",
-  "tech": "Soporte Tecnico"
+  "db": "Analista de datos",
+  "tech": "Especialista en soporte informático",
+  "appsupport": "Analista de soporte de aplicaciones"
   },
   "skills": "Competencias",
   "experience": "Experiencia",
@@ -24,5 +25,7 @@
     "desc": "Dashboard Desc Esp"
   },
   "assistantIA": "Asistente de Germán",
-  "writingIA": "Escribiendo"
+  "writingIA": "Escribiendo",
+  "firstIA": "Hola, ¿en qué puedo ayudarte?",
+  "questionIA": "Pregúntame sobre German..."
 }

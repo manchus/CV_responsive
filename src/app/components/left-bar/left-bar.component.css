@@ -1,146 +1,149 @@
-.left_Side{
+.left_Side {
+  position: sticky;
+  top: 20px;
   color: var(--left-bar-text);
   background: var(--left-bar-bg);
-  padding: calc(var(--spacing-unit) * 2);
+  padding: calc(var(--spacing-unit) * 2.5);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  margin-bottom: calc(var(--spacing-unit) * 2);
 }
-.profileText{
-  position: relative;
+
+.profileText {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-bottom: calc(var(--spacing-unit) * 1.25);
+  padding-bottom: calc(var(--spacing-unit) * 1.5);
   border-bottom: 1px solid var(--border-color);
 }
 
-.slide{
-  padding-top: calc(var(--spacing-unit) * 2.5);
-  padding-bottom: 0px;
+.profileText .imgBx {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  max-width: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--border-color);
 }
 
-.profileText .imgBx
-{
-    position: relative;
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    overflow: hidden;
-}
-.profileText .imgBx img
-{
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.profileText .imgBx img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.carousel-item
-{
-  top: calc(var(--spacing-unit) * -1.25);
-}
-.profileText h2
-{
+.profileText h2 {
   color: var(--primary-color);
   font-size: var(--font-size-lg);
-  margin-top: calc(var(--spacing-unit) * 1.875);
+  margin-top: calc(var(--spacing-unit) * 1.75);
+  margin-bottom: 0;
   text-transform: uppercase;
   text-align: center;
   font-weight: var(--font-weight-bold);
   line-height: 1.4em;
 }
-.profileText h2 span
-{
+
+.profileText h2 span {
   font-size: 0.8em;
   font-weight: var(--font-weight-light);
-}
-
-.contactInfo
-{
-
-    padding-top: calc(var(--spacing-unit) * 3.75);
-    text-transform: uppercase;
-    font-weight: var(--font-weight-bold);
-    letter-spacing: 1px;
-    margin-bottom: calc(var(--spacing-unit) * 2.5);
-}
-.contactInfo .title
-{
-    color: var(--primary-color);
-    text-transform: uppercase;
-    font-weight: var(--font-weight-bold);
-    letter-spacing: 1px;
-    margin-bottom: calc(var(--spacing-unit) * 2.5);
-}
-.contactInfo ul
-{
-    position: relative;
-}
-.contactInfo ul li
-{
-    position: relative;
-    list-style: none;
-    margin: calc(var(--spacing-unit) * 0.625) 0;
-    cursor: pointer;
-}
-
-.contactInfo.language .percent
-{
-    position: relative;
-    width: 100%;
-    height: 6px;
-    background: var(--bg-color-secondary);
-    display: block;
-    margin-top: calc(var(--spacing-unit) * 0.625);
-}
-
-.contactInfo.language .percent div
-{
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    background: var(--accent-color);
-
-}
-
-
-ul {
-  list-style: none; /* Removes default bullets */
-  padding: 0;
-}
-
-
-a{
-  text-decoration: none;
   color: var(--left-bar-text);
 }
 
-.button-item {
-  display: block; /* Makes it behave like a button */
-  padding: calc(var(--spacing-unit) * 0.625) calc(var(--spacing-unit) * 1.25);
-  background-color: var(--bg-color-tertiary);
-  color: var(--text-color-primary);
-  text-align: center; /* Centers the text */
-  border-radius: 12px; /* Rounds the corners */
-  cursor: pointer; /* Changes the cursor to indicate it's clickable */
-  transition: background 0.3s ease; /* Smooth hover effect */
-  width: 100px; /* Set a fixed width (optional) */
-  margin-bottom: var(--spacing-unit);
+.contactInfo {
+  padding-top: calc(var(--spacing-unit) * 2.5);
+  margin-bottom: calc(var(--spacing-unit) * 1.5);
 }
 
-.button-item:hover {
-  background-color: var(--secondary-color);
-  color: var(--text-color-light);
-}
-
-.email{
-position: absolute;
-top: 5px;
-display: inline-block;
-  text-decoration: none;
-  font-size: var(--font-size-sm);
+.contactInfo .title {
+  color: var(--primary-color);
+  font-size: 1.1rem;
+  text-transform: uppercase;
   font-weight: var(--font-weight-bold);
-  transition: color 0.3s ease;
+  letter-spacing: 0.06em;
+  margin-bottom: calc(var(--spacing-unit) * 1.5);
 }
 
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-transform: none;
+  font-weight: var(--font-weight-normal);
+}
+
+.contact-list .icon {
+  width: 1.25rem;
+  flex-shrink: 0;
+  text-align: center;
+  color: var(--primary-color);
+  margin-top: 0.1rem;
+}
+
+.contact-list .info-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.study-list {
+  margin-bottom: 0.85rem;
+}
+
+.study-title {
+  font-size: 0.92rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.35;
+}
+
+.study-place {
+  font-size: 0.84rem;
+  opacity: 0.85;
+  margin-top: 0.15rem;
+}
+
+.lang-list li {
+  margin-bottom: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.contactInfo.language .percent {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  background: var(--bg-color-primary);
+  border-radius: 3px;
+  overflow: hidden;
+  display: block;
+  margin-top: calc(var(--spacing-unit) * 0.5);
+}
+
+.contactInfo.language .percent div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--accent-color);
+}
+
+a {
+  text-decoration: none;
+  color: var(--left-bar-text);
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}

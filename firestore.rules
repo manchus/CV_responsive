@@ -1,19 +1,305 @@
 rules_version = '2';
 
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: /{lang}  (where lang in ['hv_en', 'hv_es', 'hv_fr'])
+// Document ID: section/item identifier (read by SharedService.getVolunt)
+// Access: Public read; authenticated admin write only
+//
+// Subcollections under /{lang} (lang in ['hv_en', 'hv_es', 'hv_fr']):
+//   - /{lang}/profile/profile/{docId}               (orderBy 'id'; fields include sentence, position)
+//   - /{lang}/skills/skill/{docId}                  (orderBy 'id'; fields include p, position)
+//   - /{lang}/experiences/experience/{expId}        (orderBy 'n'; fields: n, job, cia, city, year, hit)
+//   - /{lang}/experiences/experience/{expId}/details/{detailId} (fields: d, position)
+//   - /{lang}/projects/project/{docId}              (orderBy 'n')
+//   - /{lang}/volunteering/volunteering/{docId}     (orderBy 'n')
+//   - /{lang}/studies/study/{docId}                 (orderBy 'n'; fields include level, name, year, place, city)
+// Access: Public read; authenticated admin write only (doc keys <= 30)
+//
+// Collection: /posts/{postId}
+// Document ID: auto-generated
+// Fields:
+//   - id: string (optional, 1..128 chars)
+//   - title: string (required, 1..200 chars)
+//   - content: list (required, max 200 blocks)
+//   - summary: string (required, 0..100000 chars)
+//   - isHtml: bool (required)
+//   - author: string (required, 1..100 chars)
+//   - imageUrl: string | null (optional, http(s) URL, max 2048 chars)
+//   - categories: list (required, max 20 items)
+//   - lang: string (required, in ['en', 'es', 'fr'])
+//   - likes: int (required, >= 0; public may increment by exactly +1)
+//   - dislikes: int (required, >= 0; public may increment by exactly +1)
+//   - createdAt: timestamp (required, immutable on admin update)
+//   - updatedAt: timestamp (required)
+//
+// Collection: /skills/{skillId}  (legacy top-level collection used by SharedService.addSkill/deleteSkill)
+// Document ID: auto-generated
+// Fields:
+//   - detail: string (required, 1..500 chars)
+// Access: Public read; authenticated admin write only
+//
+// Document: /counters/visitCounter
+// Fields:
+//   - count: int (required; created only with 0, updated only by exactly +1)
+// Access: Public read; constrained public create(0)/increment(+1); delete admin only
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // This rule allows anyone with your Firestore database reference to view, edit,
-    // and delete all data in your Firestore database. It is useful for getting
-    // started, but it is configured to expire after 30 days because it
-    // leaves your app open to attackers. At that time, all client
-    // requests to your Firestore database will be denied.
-    //
-    // Make sure to write security rules for your app before that time, or else
-    // all client requests to your Firestore database will be denied until you Update
-    // your rules
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'german.herrera75@gmail.com';
+    }
+
+    // An authorized get succeeds even when the probe document does not exist.
+    match /adminAccess/check {
+      allow get: if isAdmin();
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    function isResumeCollection(lang) {
+      return lang in ['hv_en', 'hv_es', 'hv_fr'];
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function validStringLength(data, field, minLen, maxLen) {
+      return data[field] is string &&
+        data[field].size() >= minLen &&
+        data[field].size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+        (data[field] is string &&
+         data[field].size() >= minLen &&
+         data[field].size() <= maxLen);
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+        url.size() <= 2048 &&
+        (url.matches('^https://.*') || url.matches('^http://.*'));
+    }
+
+    function isValidOptionalUrl(data, field) {
+      return !(field in data) || data[field] == null || isValidUrl(data[field]);
+    }
+
+    function isValidList(value, maxSize) {
+      return value is list && value.size() <= maxSize;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidResumeDoc(data) {
+      return data is map && data.keys().size() > 0 && data.keys().size() <= 30;
+    }
+
+    function isValidPost(data) {
+      return hasOnlyAllowedFields([
+          'id', 'title', 'content', 'summary', 'isHtml', 'author',
+          'imageUrl', 'categories', 'lang', 'likes', 'dislikes',
+          'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'title', 'content', 'summary', 'isHtml', 'author',
+          'categories', 'lang', 'likes', 'dislikes', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        validStringLength(data, 'title', 1, 200) &&
+        isValidList(data.content, 200) &&
+        validStringLength(data, 'summary', 0, 100000) &&
+        data.isHtml is bool &&
+        validStringLength(data, 'author', 1, 100) &&
+        isValidOptionalUrl(data, 'imageUrl') &&
+        isValidList(data.categories, 20) &&
+        data.lang in ['en', 'es', 'fr'] &&
+        data.likes is int && data.likes >= 0 &&
+        data.dislikes is int && data.dislikes >= 0 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Allows anonymous visitors to increment likes OR dislikes by exactly +1
+    // without altering any other field on the post document.
+    function isValidPostReactionUpdate() {
+      let affected = request.resource.data.diff(resource.data).affectedKeys();
+      let prevLikes = resource.data.get('likes', 0);
+      let prevDislikes = resource.data.get('dislikes', 0);
+      return (
+        affected.hasOnly(['likes']) &&
+        affected.size() == 1 &&
+        prevLikes is int &&
+        prevLikes >= 0 &&
+        request.resource.data.likes is int &&
+        request.resource.data.likes == prevLikes + 1
+      ) || (
+        affected.hasOnly(['dislikes']) &&
+        affected.size() == 1 &&
+        prevDislikes is int &&
+        prevDislikes >= 0 &&
+        request.resource.data.dislikes is int &&
+        request.resource.data.dislikes == prevDislikes + 1
+      );
+    }
+
+    function isValidSkill(data) {
+      return hasOnlyAllowedFields(['detail']) &&
+        hasRequiredFields(['detail']) &&
+        validStringLength(data, 'detail', 1, 500);
+    }
+
+    function isValidCounterCreate(data) {
+      return hasOnlyAllowedFields(['count']) &&
+        hasRequiredFields(['count']) &&
+        data.count is int &&
+        data.count == 0;
+    }
+
+    function isValidCounterUpdate() {
+      let affected = request.resource.data.diff(resource.data).affectedKeys();
+      return affected.hasOnly(['count']) &&
+        affected.size() == 1 &&
+        resource.data.count is int &&
+        resource.data.count >= 0 &&
+        request.resource.data.count is int &&
+        request.resource.data.count == resource.data.count + 1;
+    }
+
+    // ===============================================================
+    // Localized Resume / CV Collections (hv_en, hv_es, hv_fr)
+    // ===============================================================
+
+    match /{lang}/{docId} {
+      allow read: if isResumeCollection(lang);
+      allow create, update: if isResumeCollection(lang) && isAdmin() && isValidResumeDoc(request.resource.data);
+      allow delete: if isResumeCollection(lang) && isAdmin();
+    }
+
+    match /{lang}/profile/profile/{docId} {
+      allow read: if isResumeCollection(lang);
+      allow create, update: if isResumeCollection(lang) && isAdmin() && isValidResumeDoc(request.resource.data);
+      allow delete: if isResumeCollection(lang) && isAdmin();
+    }
+
+    match /{lang}/skills/skill/{docId} {
+      allow read: if isResumeCollection(lang);
+      allow create, update: if isResumeCollection(lang) && isAdmin() && isValidResumeDoc(request.resource.data);
+      allow delete: if isResumeCollection(lang) && isAdmin();
+    }
+
+    match /{lang}/experiences/experience/{expId} {
+      allow read: if isResumeCollection(lang);
+      allow create, update: if isResumeCollection(lang) && isAdmin() && isValidResumeDoc(request.resource.data);
+      allow delete: if isResumeCollection(lang) && isAdmin();
+
+      match /details/{detailId} {
+        allow read: if isResumeCollection(lang);
+        allow create, update: if isResumeCollection(lang) && isAdmin() && isValidResumeDoc(request.resource.data);
+        allow delete: if isResumeCollection(lang) && isAdmin();
+      }
+    }
+
+    match /{lang}/projects/project/{docId} {
+      allow read: if isResumeCollection(lang);
+      allow create, update: if isResumeCollection(lang) && isAdmin() && isValidResumeDoc(request.resource.data);
+      allow delete: if isResumeCollection(lang) && isAdmin();
+    }
+
+    match /{lang}/volunteering/volunteering/{docId} {
+      allow read: if isResumeCollection(lang);
+      allow create, update: if isResumeCollection(lang) && isAdmin() && isValidResumeDoc(request.resource.data);
+      allow delete: if isResumeCollection(lang) && isAdmin();
+    }
+
+    match /{lang}/studies/study/{docId} {
+      allow read: if isResumeCollection(lang);
+      allow create, update: if isResumeCollection(lang) && isAdmin() && isValidResumeDoc(request.resource.data);
+      allow delete: if isResumeCollection(lang) && isAdmin();
+    }
+
+    // ===============================================================
+    // Blog Posts
+    // ===============================================================
+
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidPost(request.resource.data);
+      allow update: if (isAdmin() &&
+                        isValidPost(request.resource.data) &&
+                        areImmutableFieldsUnchanged(['createdAt'])) ||
+                       isValidPostReactionUpdate();
+      allow delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // Legacy Top-Level Skills (SharedService.addSkill / deleteSkill)
+    // ===============================================================
+
+    match /skills/{skillId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidSkill(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // Visit Counter
+    // ===============================================================
+
+    match /counters/visitCounter {
+      allow read: if true;
+      allow create: if isValidCounterCreate(request.resource.data);
+      allow update: if isValidCounterUpdate();
+      allow delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // Default Deny
+    // ===============================================================
+
     match /{document=**} {
-      allow read, write: if request.time < timestamp.date(2026, 12, 12);
+      allow read, write: if false;
     }
   }
 }

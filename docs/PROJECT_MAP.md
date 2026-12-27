@@ -1,0 +1,17 @@
+# Source map
+
+Paths below start in `src/` unless indicated.
+
+| Start here | Follow to |
+|---|---|
+| index.html → main.ts | app/app.config.ts registers providers, app/app.component.* owns shell and outlet |
+| app/app.routes.ts | Lazy components under app/components, create uses app/auth.guard.ts |
+| app/components/top, left-bar | Navigation, mobile drawer, profile and contact panel. Check styles.css and component CSS together |
+| app/components/resume, resume/experience | CV sections, detail views and PDF logic → shared.service.ts |
+| app/components/blog | post-list, post-detail and create-post → blog.service.ts and models/post.model.ts under app. login → auth.service.ts |
+| app/components/ai-agent | Chat → my-ai.service.ts |
+| app/services | [Firestore paths](DATABASE.md), auth, visit counting and [HTTP clients](API.md) → app/interceptors/api.interceptor.ts for HTTP |
+| app/transloco-loader.ts | assets/i18n language JSON. assets/img and assets/pdf hold static media |
+| environments | Ignored client settings, see [setup](DEPLOYMENT.md) |
+
+At root, angular.json defines targets, package.json defines scripts, tsconfig files govern compilation and firebase.json selects rules, indexes and hosting. Tests sit beside source. See [validation](TESTING.md).

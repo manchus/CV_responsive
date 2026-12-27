@@ -1,21 +1,25 @@
-import {TranslocoGlobalConfig } from '@jsverse/transloco-utils';
+import { TranslocoGlobalConfig } from '@jsverse/transloco-utils';
+
 export enum AvailableLanguages {
   EN = 'en',
   FR = 'fr',
   ES = 'es',
 }
 
-export const AvailablesLanguages = [
+export const availableLanguages = [
   AvailableLanguages.EN,
   AvailableLanguages.FR,
   AvailableLanguages.ES,
-]
+];
+
+// Backward compatibility alias
+export const AvailablesLanguages = availableLanguages;
 
 const config: TranslocoGlobalConfig = {
-  langs: AvailablesLanguages,
+  langs: availableLanguages,
   defaultLang: AvailableLanguages.EN,
   rootTranslationsPath: 'src/assets/i18n/',
-}
+};
 
 export default config;
 

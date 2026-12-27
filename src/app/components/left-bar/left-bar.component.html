@@ -1,69 +1,80 @@
-<div class="left_Side">
-  <br>
+<aside class="left_Side">
   <div class="profileText">
-      <div class="imgBx">
-          <img src="assets/img/pic.jpg" class="rounded">
-      </div>
-      <h2>German Herrera<br><span>Web Developer</span></h2>
+    <div class="imgBx">
+      <img src="assets/img/pic.jpg" alt="German Herrera" class="rounded" />
+    </div>
+    <h2>German Herrera<br /><span>Web Developer</span></h2>
   </div>
 
   <div class="contactInfo">
-      <h3 class="title">{{ 'info' | transloco }}</h3>
-      <ul class="list-inline justify-content-center align-items-center fs-5 flex-grow-1 pe-3">
-        <li class="nav-item mx-2">
-          &nbsp;<span class="icon"><i class="fa-solid fa-phone"></i></span>&nbsp;<span>+1 438 408 1220</span>
-        </li>
-        <li class="nav-item mx-2">
-          &nbsp;<span class="icon"><i class="fa-solid fa-envelope"></i></span>&nbsp;<span class="email">germanherrera75&#64;hotmail.com</span>
-        </li>
-        <li class="nav-item mx-2">
-          &nbsp;<span class="icon"><i class="fa-solid fa-globe"></i></span>&nbsp;<span><a target="_blank" href="https://germanherrera.co">germanherrera.co</a></span>
-        </li>
-        <li class="nav-item mx-2">
-          &nbsp;<span class="icon"><i class="fa-brands fa-linkedin"></i></span>&nbsp;<span><a target="_blank" href="https://www.linkedin.com/in/german-herrera/">/in/german-herrera/</a></span>
-        </li>
-        <li class="nav-item mx-2">
-          &nbsp;<span class="icon"><i class="fa-solid fa-location-dot"></i></span>&nbsp;<span>Montreal, Canada</span>
-        </li>
-        <li class="nav-item mx-2">
-          <span class="icon"><i class="fa-solid fa-print"></i></span>&nbsp;
-          <a target="_blank" href="assets\pdf\CV_Herrera_{{currentLang}}.pdf">
-            <span class="text">CV_Herrera_{{currentLang}}</span>
+    <h3 class="title">{{ 'info' | transloco }}</h3>
+    <ul class="contact-list">
+      <li>
+        <span class="icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+        <span class="info-text"><a href="tel:+14384081220">+1 438 408 1220</a></span>
+      </li>
+      <li>
+        <span class="icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+        <span class="info-text">
+          <a href="mailto:germanherrera75@hotmail.com">germanherrera75&#64;hotmail.com</a>
+        </span>
+      </li>
+      <li>
+        <span class="icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>
+        <span class="info-text">
+          <a target="_blank" rel="noopener noreferrer" href="https://germanherrera.co">germanherrera.co</a>
+        </span>
+      </li>
+      <li>
+        <span class="icon" aria-hidden="true"><i class="fa-brands fa-linkedin"></i></span>
+        <span class="info-text">
+          <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/german-herrera/">/in/german-herrera/</a>
+        </span>
+      </li>
+      <li>
+        <span class="icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+        <span class="info-text">Montreal, Canada</span>
+      </li>
+      <li>
+        <span class="icon" aria-hidden="true"><i class="fa-solid fa-print"></i></span>
+        <span class="info-text">
+          <a target="_blank" rel="noopener noreferrer" href="assets/pdf/CV_Herrera_{{ currentLang }}.pdf">
+            CV_Herrera_{{ currentLang }}.pdf
           </a>
-        </li>
-      </ul>
+        </span>
+      </li>
+    </ul>
   </div>
+
   <div class="contactInfo">
-      <h3 class="title"> {{ 'study' | transloco }}</h3>
-        <ul  class="list-inline" *ngFor="let study of studies">
-          <li><h5>&nbsp;{{study.level}}&nbsp;- &nbsp;<span>{{study.name}}</span></h5></li>
-          <li><h6>{{study.place}}&nbsp;<span>({{study.year}})</span></h6></li>
-        </ul>
-
+    <h3 class="title">{{ 'study' | transloco }}</h3>
+    <ul class="study-list" *ngFor="let study of studies">
+      <li class="study-title">{{ study.level }} - <span>{{ study.name }}</span></li>
+      <li class="study-place">{{ study.place }} <span>({{ study.year }})</span></li>
+    </ul>
   </div>
+
   <div class="contactInfo language">
-      <h3 class="title">{{ 'lang' | transloco }}</h3>
-      <ul  class="list-inline">
-          <li>
-              <span class="text">{{ 'langFr' | transloco }}</span>
-              <span class="percent">
-                  <div style="width: 85%;"></div>
-              </span>
-          </li>
-          <li>
-              <span class="text">{{ 'langEn' | transloco }}</span>
-              <span class="percent">
-                  <div style="width: 70%;"></div>
-              </span>
-          </li>
-          <li>
-              <span class="text">{{ 'langEs' | transloco }}</span>
-              <span class="percent">
-                  <div style="width: 100%;"></div>
-              </span>
-          </li>
-      </ul>
+    <h3 class="title">{{ 'lang' | transloco }}</h3>
+    <ul class="lang-list">
+      <li>
+        <span class="text">{{ 'langFr' | transloco }}</span>
+        <span class="percent">
+          <div style="width: 85%;"></div>
+        </span>
+      </li>
+      <li>
+        <span class="text">{{ 'langEn' | transloco }}</span>
+        <span class="percent">
+          <div style="width: 70%;"></div>
+        </span>
+      </li>
+      <li>
+        <span class="text">{{ 'langEs' | transloco }}</span>
+        <span class="percent">
+          <div style="width: 100%;"></div>
+        </span>
+      </li>
+    </ul>
   </div>
-
-</div>
-
+</aside>

@@ -1,89 +1,180 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
-  <div class="container">
-    <a class="navbar-brand" href="#">German Herrera</a>
-    <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+<nav class="navbar navbar-expand-lg bg-transparent py-2">
+  <div class="container-fluid px-3">
+    <div class="d-flex align-items-center gap-2">
+      <a class="navbar-brand m-0" routerLink="/resume">German Herrera</a>
+      @if (isServerRunning$ | async) {
+        <a
+          class="server-status-link"
+          routerLink="/login"
+          title="Backend online — click to sign in"
+          aria-label="Backend online"
+        >
+          <span class="server-status running"></span>
+        </a>
+      } @else {
+        <span
+          class="server-status"
+          title="Backend offline"
+          aria-label="Backend offline"
+        ></span>
+      }
+    </div>
+
+    <button
+      class="navbar-toggler shadow-none border-0"
+      type="button"
+      data-bs-toggle="offcanvas"
+      data-bs-target="#offcanvasNavbar"
+      aria-controls="offcanvasNavbar"
+      aria-label="Toggle navigation"
+    >
       <span class="navbar-toggler-icon"></span>
     </button>
 
-  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav mr-auto">
-      <li class="nav-item active">
-        <a class="nav-link" routerLink="/resume"  routerLinkActive="active">{{ 'cv' | transloco }} <span class="sr-only">(current)</span></a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" routerLink="/posts"  routerLinkActive="active">Posts</a>
-      </li>
-      @if ( isServerRunning$ |async) {
-        @if (authService.isAuthenticated$ | async) {
-      <li class="nav-item">
-        <a class="nav-link" routerLink="/create"  routerLinkActive="active">Create</a>
-      </li>
-      } @else {
-      <li class="nav-item">
-        <a class="nav-link" routerLink="/login"  routerLinkActive="active">Login</a>
-      </li>
-      }
-    }
-    </ul>
-  </div>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ms-3">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/resume" routerLinkActive="active">
+            {{ 'cv' | transloco }}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/posts" routerLinkActive="active">
+            Posts
+          </a>
+        </li>
+        @if (authService.isAdmin$ | async) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/create" routerLinkActive="active">
+              Create
+            </a>
+          </li>
+          <li class="nav-item">
+            <button
+              type="button"
+              class="nav-link btn btn-link border-0"
+              (click)="authService.logout()"
+            >
+              Logout
+            </button>
+          </li>
+        } @else {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/login">Admin</a>
+          </li>
+        }
+      </ul>
+    </div>
 
-  <div class="sidebar offcanvas offcanvas-start row" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
-
-      <div class="offcanvas-header text-white border-bottom">
-				<h5 class="offcanvas-title" id="offcanvasNavbarLabel">German Herrera</h5>
-				<button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    <div
+      class="sidebar offcanvas offcanvas-start d-lg-none"
+      tabindex="-1"
+      id="offcanvasNavbar"
+      aria-labelledby="offcanvasNavbarLabel"
+    >
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold mb-0" id="offcanvasNavbarLabel">
+          German Herrera
+        </h5>
+        <button
+          type="button"
+          class="btn-close shadow-none"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
       </div>
 
-      <div class="buttons d-lg-none">
-        <a class="button-item-2" routerLink="/resume"  routerLinkActive="active">Resume</a>
-        <a class="button-item-2" routerLink="/posts"  routerLinkActive="active">Posts</a>
-      </div>
+      <div class="offcanvas-body d-flex flex-column p-4">
+        <nav class="mobile-nav mb-4" aria-label="Mobile navigation">
+          <a
+            class="mobile-nav-btn"
+            routerLink="/resume"
+            routerLinkActive="active"
+            data-bs-dismiss="offcanvas"
+          >
+            {{ 'cv' | transloco }}
+          </a>
+          <a
+            class="mobile-nav-btn"
+            routerLink="/posts"
+            routerLinkActive="active"
+            data-bs-dismiss="offcanvas"
+          >
+            Posts
+          </a>
+          @if (authService.isAdmin$ | async) {
+            <a
+              class="mobile-nav-btn"
+              routerLink="/create"
+              routerLinkActive="active"
+              data-bs-dismiss="offcanvas"
+            >
+              Create
+            </a>
+            <button
+              type="button"
+              class="mobile-nav-btn border-0"
+              data-bs-dismiss="offcanvas"
+              (click)="authService.logout()"
+            >
+              Logout
+            </button>
+          } @else {
+            <a
+              class="mobile-nav-btn"
+              routerLink="/login"
+              routerLinkActive="active"
+              data-bs-dismiss="offcanvas"
+            >
+              Login
+            </a>
+          }
+        </nav>
 
-      <div class="offcanvas-body d-flex flex-column flex-lg-row p-4 p-lg-0">
-
-        <div class="d-block d-sm-block d-md-block d-lg-none">
-			    <div class="profileText">
-            <div class="imgBx">
-              <img src="assets/img/pic.jpg">
-            </div>
-            <h2 class="text-light">Web Developer</h2>
+        <div class="profileText">
+          <div class="imgBx">
+            <img src="assets/img/pic.jpg" alt="German Herrera" />
           </div>
-				</div>
+          <h2>Web Developer</h2>
+        </div>
 
-        <ul class="list-inline text-light justify-content-center align-items-center fs-5 flex-grow-1 pe-3 d-block d-sm-block d-md-block d-lg-none">
-          <li class="nav-item mx-2">
-            <span class="icon"><i class="fa-solid fa-phone"></i></span>&nbsp;
-            <span class="text">+1 438 408 1220</span>
+        <ul class="mobile-contact-list mt-4">
+          <li>
+            <span class="icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+            <span class="info-text"><a href="tel:+14384081220">+1 438 408 1220</a></span>
           </li>
-          <li class="nav-item mx-2">
-            <span class="icon"><i class="fa-solid fa-envelope"></i></span>&nbsp;
-            <span class="text">germanherrera75&#64;hotmail.com</span>
+          <li>
+            <span class="icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+            <span class="info-text">
+              <a href="mailto:germanherrera75@hotmail.com">germanherrera75&#64;hotmail.com</a>
+            </span>
           </li>
-          <li class="nav-item mx-2">
-            <span class="icon"><i class="fa-solid fa-globe"></i></span>&nbsp;
-            <span class="text">germanherrera.co</span>
+          <li>
+            <span class="icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>
+            <span class="info-text">
+              <a target="_blank" rel="noopener noreferrer" href="https://germanherrera.co">germanherrera.co</a>
+            </span>
           </li>
-          <li class="nav-item mx-2">
-            <span class="icon"><i class="fa-brands fa-linkedin"></i></span>&nbsp;
-            <span class="text"><a class="text-decoration-none text-light " target="_blank" href="https://www.linkedin.com/in/german-herrera/">/in/german-herrera/</a></span>
+          <li>
+            <span class="icon" aria-hidden="true"><i class="fa-brands fa-linkedin"></i></span>
+            <span class="info-text">
+              <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/german-herrera/">/in/german-herrera/</a>
+            </span>
           </li>
-          <li class="nav-item mx-2">
-            <span class="icon"><i class="fa-solid fa-location-dot"></i></span>&nbsp;
-            <span class="text">Montreal, Canada</span>
-            </li>
-            <li class="nav-item mx-2">
-              <a  class="text-decoration-none text-light " target="_blank" href="assets\pdf\CV_Herrera_{{currentLang}}.pdf">
-                <span class="icon"><i class="fa-solid fa-print"></i></span>&nbsp;
-                <span class="text">CV_Herrera_{{currentLang}}</span>
+          <li>
+            <span class="icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+            <span class="info-text">Montreal, Canada</span>
+          </li>
+          <li>
+            <span class="icon" aria-hidden="true"><i class="fa-solid fa-print"></i></span>
+            <span class="info-text">
+              <a target="_blank" rel="noopener noreferrer" href="assets/pdf/CV_Herrera_{{ currentLang }}.pdf">
+                CV_Herrera_{{ currentLang }}.pdf
               </a>
-            </li>
+            </span>
+          </li>
         </ul>
-
       </div>
     </div>
   </div>
 </nav>
-<div class="d-flex align-items-center" style="position: absolute; top: 10px; right: 10px; z-index: 1050;">
-  <!-- <p class="mb-0 me-2">Visitas: {{ visitCount }}</p> -->
-  <div class="server-status" [class.running]="isServerRunning$ | async"><i class="fa-solid fa-robot"></i></div>
-</div>

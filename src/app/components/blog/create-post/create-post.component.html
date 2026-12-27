@@ -54,7 +54,7 @@
       </div>
       <p *ngIf="imageUrl">Imagen subida: {{ imageUrl }}</p>
     </div>
-    <button  class="btn btn-secondary" (click)="createPost(title,author, categories)"><i class="fa-solid fa-bookmark"></i>&nbsp;Post</button>&nbsp;
+    <button type="button" class="btn btn-secondary" (click)="onSubmit()"><i class="fa-solid fa-bookmark"></i>&nbsp;Post</button>&nbsp;
     <button class="btn btn-info" (click)="quit()"><i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp;Quit</button>
   </div>
   <br />
@@ -101,17 +101,4 @@
 </div>
 
 </form>
-
-<!-- Add to create-post.component.html -->
-<div class="modal-overlay" *ngIf="showLoginModal">
-  <div class="modal">
-    <h2>Login Required</h2>
-    <form (ngSubmit)="onLoginSubmit()">
-      <input type="text" [(ngModel)]="loginUsername" name="username" placeholder="Username">
-      <input type="password" [(ngModel)]="loginPassword" name="password" placeholder="Password">
-      <button type="submit">Login</button>
-      <p class="error" *ngIf="loginError">{{ loginError }}</p>
-    </form>
-  </div>
-</div>
 

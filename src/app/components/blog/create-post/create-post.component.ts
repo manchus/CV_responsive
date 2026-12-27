@@ -1,12 +1,12 @@
-import { Component,  } from '@angular/core';
-import { DomSanitizer,  } from '@angular/platform-browser';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgIf, NgFor, NgSwitch, NgSwitchCase } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { firstValueFrom } from 'rxjs';
 import { BlogService } from '../../../services/blog.service';
 import { StorageService } from '../../../services/storage.service';
 import { Post, PostContentBlock } from '../../../models/post.model';
-import { v4 as uuidv4 } from 'uuid';
 import { AuthService } from '../../../services/auth.service';
 
 @Component({
@@ -17,6 +17,12 @@ import { AuthService } from '../../../services/auth.service';
   styleUrls: ['./create-post.component.css'],
 })
 export class CreatePostComponent {
+  private destroyRef = inject(DestroyRef);
+  private blogService = inject(BlogService);
+  private storageService = inject(StorageService);
+  private router = inject(Router);
+  private authService = inject(AuthService);
+
   title: string = '';
   summary: string = '';
   isHtml: boolean = false;
@@ -28,19 +34,7 @@ export class CreatePostComponent {
   newBlockType: PostContentBlock['type'] = 'paragraph';
 
   isDragging = false;
-  showLoginModal = false;
-  loginUsername = '';
-  loginPassword = '';
-  loginError = '';
 
-  constructor(
-    private blogService: BlogService,
-    private storageService: StorageService,
-    private route: ActivatedRoute,
-    private routes: Router,
-    private authService: AuthService,
-    private sanitizer: DomSanitizer
-  ) {}
 
   onFileSelected(event: any) {
     this.selectedFile = event.target.files[0];
@@ -68,22 +62,25 @@ export class CreatePostComponent {
 
   uploadImage() {
     if (this.selectedFile) {
-      this.storageService.uploadImage(this.selectedFile).subscribe(
-        (response: string) => {
-          this.imageUrl = response;
-        },
-        (error) => {
-          console.error('Error al subir la imagen:', error);
-        }
-      );
+      this.storageService
+        .uploadImage(this.selectedFile)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(
+          (response: string) => {
+            this.imageUrl = response;
+          },
+          (error) => {
+            console.error('Error uploading image:', error);
+          }
+        );
     } else {
-      alert('Por favor, selecciona un archivo.');
+      alert('Please select a file.');
     }
   }
 
   async createPost(title: string, author: string, categories: string[]) {
     if (!this.imageUrl) {
-      alert('Please, add an image');
+      alert('Please add an image');
       return;
     }
     try {
@@ -91,7 +88,7 @@ export class CreatePostComponent {
         title,
         content: this.contentBlock,
         summary: this.summary,
-        author: '',
+        author: author || 'Anonymous',
         imageUrl: this.imageUrl,
         categories,
         isHtml: this.isHtml,
@@ -102,37 +99,27 @@ export class CreatePostComponent {
         updatedAt: new Date(),
       };
       await this.blogService.createPost(post);
-      this.routes.navigate(['/posts']);
+      this.router.navigate(['/posts']);
     } catch (error) {
-      console.error('Error publishing te post:', error);
+      console.error('Error publishing the post:', error);
     }
   }
 
   async onSubmit(): Promise<void> {
-    if (!this.authService.checkAuthStatus()) {
-      this.showLoginModal = true;
+    if (!await firstValueFrom(this.authService.isAdmin$)) {
+      await this.router.navigate(['/login'], { queryParams: { returnUrl: '/create' } });
       return;
     }
-    this.createPost(this.title, this.author, this.categories);
+    await this.createPost(this.title, this.author, this.categories);
   }
 
-  onLoginSubmit() {
-    if (this.authService.login(this.loginUsername, this.loginPassword)) {
-      this.showLoginModal = false;
-      this.createPost(this.title, this.author, this.categories);
-    } else {
-      this.loginError = 'Invalid credentials';
-    }
-  }
-
-  quit() {
-    this.authService.logout();
-    this.routes.navigate(['/posts']);
+  async quit(): Promise<void> {
+    await this.authService.logout();
   }
 
   addBlock() {
     const block: PostContentBlock = {
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       type: this.newBlockType,
       data: this.defaultDataForType(this.newBlockType),
     };

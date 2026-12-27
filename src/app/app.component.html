@@ -1,18 +1,22 @@
-<div class="app-container overflow-hidden">
+<div class="app-container">
   <app-top />
-  <div class="row">
-    <div class="col-lg-3 d-none d-lg-block">
+  <main class="row g-3 px-2 px-lg-3">
+    <aside class="col-lg-3 d-none d-lg-block">
       <app-left-bar />
-    </div>
-    <div class="col-12 col-lg-9">
+    </aside>
+    <section class="col-12 col-lg-9 content-column">
       <router-outlet />
-    </div>
+    </section>
 
-<div class="floating-dock lang-pos">
-  <div class="dock-handle bg-dark">
+  </main>
+
+<div class="floating-dock lang-pos dropstart">
+  <button type="button" class="dock-handle bg-dark" data-bs-toggle="dropdown"
+          data-bs-display="static" aria-expanded="false" aria-controls="language-options"
+          [attr.aria-label]="('lang' | transloco) + ': ' + currentLang">
     <span>{{ currentLang | uppercase }}</span>
-  </div>
-  <div class="dock-content-wrapper">
+  </button>
+  <div id="language-options" class="dropdown-menu dock-content-wrapper">
     <div class="d-flex gap-2">
       <button (click)="mnuLang('en')" class="btn-lang en">EN</button>
       <button (click)="mnuLang('fr')" class="btn-lang fr">FR</button>
@@ -21,13 +25,15 @@
   </div>
 </div>
 
-<div class="floating-dock settings-pos">
-  <div class="dock-handle bg-dark">
+<div class="floating-dock settings-pos dropstart">
+  <button type="button" class="dock-handle bg-dark" data-bs-toggle="dropdown"
+          data-bs-display="static" data-bs-auto-close="outside" aria-expanded="false"
+          aria-controls="display-options" aria-label="Theme and text size">
     <i class="fa-solid fa-gear"></i>
-  </div>
-  <div class="dock-content-wrapper">
+  </button>
+  <div id="display-options" class="dropdown-menu dock-content-wrapper">
     <div class="d-flex gap-2">
-      <button (click)="toggleTheme()" class="btn btn-sm btn-outline-secondary">
+      <button (click)="toggleTheme()" aria-label="Dark mode" [attr.aria-pressed]="isDarkMode" class="btn btn-sm btn-outline-secondary">
         @if (isDarkMode) {
           <span><i class="fa-solid fa-sun"></i></span>
         } @else {
@@ -40,13 +46,6 @@
     </div>
   </div>
 </div>
-
-  </div>
-
-
-
-
-
 
   <!-- Modal -->
   <div

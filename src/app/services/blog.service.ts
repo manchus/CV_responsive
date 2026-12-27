@@ -1,11 +1,21 @@
 import { Injectable } from '@angular/core';
-import { Firestore, collectionData, docData, orderBy, addDoc, collection, deleteDoc, doc,
-  query, where, getDoc, getDocs, setDoc, updateDoc,Timestamp, increment  } from '@angular/fire/firestore';
+import {
+  Firestore,
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  updateDoc,
+  Timestamp,
+  increment,
+} from '@angular/fire/firestore';
 
 import { Post } from '../models/post.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class BlogService {
   constructor(private db: Firestore) {}
@@ -13,19 +23,22 @@ export class BlogService {
   async getPosts(): Promise<Post[]> {
     const postsCol = collection(this.db, 'posts');
     const postSnapshot = await getDocs(postsCol);
-    return postSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data()} as Post));
+    return postSnapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Post));
   }
 
   async getPostById(id: string): Promise<Post | null> {
     const postRef = doc(this.db, 'posts', id);
     const postSnap = await getDoc(postRef);
 
-
     if (postSnap.exists()) {
       const postData = postSnap.data();
 
-      const createdAt = (postData['createdAt'] as Timestamp).toDate();
-      const updatedAt = (postData['updatedAt'] as Timestamp).toDate();
+      const createdAt = postData['createdAt']?.toDate
+        ? (postData['createdAt'] as Timestamp).toDate()
+        : new Date(postData['createdAt'] || Date.now());
+      const updatedAt = postData['updatedAt']?.toDate
+        ? (postData['updatedAt'] as Timestamp).toDate()
+        : new Date(postData['updatedAt'] || Date.now());
 
       return {
         id: postSnap.id,
@@ -36,17 +49,14 @@ export class BlogService {
     } else {
       return null;
     }
-
-
   }
-
 
   async createPost(post: Post): Promise<void> {
     const postsCol = collection(this.db, 'posts');
     await addDoc(postsCol, {
       ...post,
       createdAt: new Date(),
-      updatedAt: new Date()
+      updatedAt: new Date(),
     });
   }
 
@@ -54,7 +64,7 @@ export class BlogService {
     const postRef = doc(this.db, 'posts', id);
     await updateDoc(postRef, {
       ...post,
-      updatedAt: new Date()
+      updatedAt: new Date(),
     });
   }
 
@@ -63,21 +73,19 @@ export class BlogService {
     await deleteDoc(postRef);
   }
 
-
-  async likePost(id: string): Promise<void>{
+  async likePost(id: string): Promise<void> {
     const postRef = doc(this.db, 'posts', id);
     await updateDoc(postRef, {
       likes: increment(1),
     });
   }
 
-  async disLikePost(id: string): Promise<void>{
+  async dislikePost(id: string): Promise<void> {
     const postRef = doc(this.db, 'posts', id);
     await updateDoc(postRef, {
       dislikes: increment(1),
     });
   }
-
 }
 
 

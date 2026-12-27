@@ -1,25 +1,29 @@
-import { Component, Input } from '@angular/core';
+import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SharedService } from '../../../services/shared.service';
-import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-experience',
   standalone: true,
-  imports: [CommonModule,RouterModule],
+  imports: [CommonModule],
   templateUrl: './experience.component.html',
-  styleUrl: './experience.component.css'
+  styleUrl: './experience.component.css',
 })
-export class ExperienceComponent {
-  @Input()  detailsExperience: any = [];
-  detailsExperiences: any = [];
-  @Input()  position: string = '';
+export class ExperienceComponent implements OnInit {
+  private destroyRef = inject(DestroyRef);
+  private service = inject(SharedService);
+
+  @Input() detailsExperience: string = '';
+  @Input() position: string = '';
+  detailsExperiences: any[] = [];
 
   ngOnInit() {
-    this.service.getDetailsExperience( this.detailsExperience ).subscribe((res) => (this.detailsExperiences = res));
+    if (this.detailsExperience) {
+      this.service
+        .getDetailsExperience(this.detailsExperience)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe((res) => (this.detailsExperiences = res));
+    }
   }
-  constructor(
-    private service: SharedService
-  ) {}
-
 }
