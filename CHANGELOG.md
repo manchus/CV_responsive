@@ -4,6 +4,14 @@ Selected milestones from Git. Dates refer to commits. Release and deployment sta
 
 ## Unreleased
 
+- Search blog content across multiple fields, filter by category and switch publication order. Pages show six posts or three below 576 px. Filters and page are saved in the URL. Category labels follow the language in the list, article and editor.
+
+- Added an owner-only monitoring dashboard for translation usage, AI latency, blocked requests and backend resources.
+
+- Blog image uploads require verified Google owner credentials. The editor shows upload status and clears stale images on replacement.
+
+- The assistant requests Gemma 3 1B on demand, prevents duplicate submissions and shows localized failure messages.
+
 - The English, Spanish and French introductions now name all four profiles. The data role uses Data Analyst, Analista de datos and Analyste de données across the selector, résumé and generated PDFs.
 
 - Updated the generated CVs with a compact A4 layout and page numbers. All 12 current combinations fit two pages with all skills retained.

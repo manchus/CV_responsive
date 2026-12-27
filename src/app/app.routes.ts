@@ -24,6 +24,11 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'admin',
+    canActivate: [authGuard],
+    loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent),
+  },
+  {
     path: 'create',
     loadComponent: () =>
       import('./components/blog/create-post/create-post.component').then(

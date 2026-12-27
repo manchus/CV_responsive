@@ -28,7 +28,7 @@ export class LoginComponent {
         return;
       }
       const target = this.route.snapshot.queryParamMap.get('returnUrl');
-      await this.router.navigateByUrl(target === '/create' ? target : '/posts');
+      await this.router.navigateByUrl(target === '/create' || target === '/admin' ? target : '/posts');
     } catch (error: unknown) {
       const code = (error as { code?: string })?.code;
       this.errorMessage = code === 'auth/popup-blocked'

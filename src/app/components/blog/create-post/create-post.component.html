@@ -31,12 +31,11 @@
         </div>
       </div>
       <div class="form-group col-md-4">
-        <label class="h3 " for="categoriesSelector">Categories</label>
+        <label class="h3 " for="categoriesSelector">{{ 'archive.categories' | transloco }}</label>
         <select multiple class="form-control" id="categoriesSelector" [(ngModel)]="categories" name="categories">
-          <option value="tecnologia">Tecnología</option>
-          <option value="programacion">Programación</option>
-          <option value="diseño">Diseño</option>
-          <option value="educacion">Educación</option>
+          <ng-container *transloco="let t; let lang = currentLang">
+            <option *ngFor="let item of options" [value]="item.value">{{ categoryLabel(item.value, lang) }}</option>
+          </ng-container>
         </select>
       </div>
     </div>
@@ -50,11 +49,11 @@
            (click)="fileUpload.click()"
            [class.dragging]="isDragging">
         <p>Drag and drop an image here or click to select</p>
-        <input type="file" #fileUpload id="fileUpload" (change)="onFileSelected($event)" accept="image/*" style="display: none">
+        <input type="file" #fileUpload id="fileUpload" (change)="onFileSelected($event)" accept="image/jpeg,image/png,image/gif,image/webp" style="display: none">
       </div>
-      <p *ngIf="imageUrl">Imagen subida: {{ imageUrl }}</p>
+      <p role="status">{{ uploadMessage }}</p>
     </div>
-    <button type="button" class="btn btn-secondary" (click)="onSubmit()"><i class="fa-solid fa-bookmark"></i>&nbsp;Post</button>&nbsp;
+    <button type="button" class="btn btn-secondary" [disabled]="!imageUrl" (click)="onSubmit()"><i class="fa-solid fa-bookmark"></i>&nbsp;Post</button>&nbsp;
     <button class="btn btn-info" (click)="quit()"><i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp;Quit</button>
   </div>
   <br />

@@ -1,37 +1,64 @@
-<div class="main-list">
-  <div class="d-flex justify-content-center" style="margin-bottom: 5px;">
-    <div class="search-container">
-        <input type="text"  class="form-control search-input"  [(ngModel)]="searchTerm"   (input)="filterPosts()" placeholder="{{ 'search' | transloco }}" aria-label="Buscar">
-        <i class="fa-solid fa-magnifying-glass search-icon"></i>
-    </div>
+<section class="main-list" *transloco="let t; let lang = currentLang; prefix: 'archive'">
+  <div class="filters" role="search">
+    <label class="search">
+      <span>{{ t('search') }}</span>
+      <input #box type="search" [placeholder]="t('hint')" [value]="query()"
+        (input)="query.set(box.value); update()">
+    </label>
+    <label>
+      <span>{{ t('category') }}</span>
+      <select #cat (change)="category.set(cat.value); update()">
+        <option value="" [selected]="!category()">{{ t('all') }}</option>
+        @for (item of categories(); track item[0]) {
+          <option [value]="item[0]" [selected]="category() === item[0]">{{ categoryLabel(item[1], lang) }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      <span>{{ t('date') }}</span>
+      <select #order [value]="oldest() ? 'oldest' : 'newest'" (change)="oldest.set(order.value === 'oldest'); update()">
+        <option value="newest">{{ t('newest') }}</option>
+        <option value="oldest">{{ t('oldest') }}</option>
+      </select>
+    </label>
   </div>
-  <div *ngFor="let post of filteredPosts">
-      <div class="card mb-3 text-white bg-card" style="max-width: 100%;">
-        <div class="row no-gutters">
-          <div class="col-md-4" *ngIf="post?.imageUrl">
-            <img [src]="post?.imageUrl" class ="d-block mx-auto my-3" style ="max-width: 90%; height: auto;" alt="{{ post?.title }}">
-          </div>
-          <div class="col-md-8">
-            <div class="card-body">
-              <h5 class="card-title-color">{{ post.title }}</h5>
-                  <p>
-                    <small class="card-text card-title-color">{{post.createdAt | date }}</small>&nbsp;&nbsp;
-                    <small class="card-text fst-italic fw-lighter card-title-color">{{post.author }}</small>
-                  </p><a class="text-decoration-none fs-6 card-title-color" [routerLink]="['/post', post.id]">
-                  <p class="card-text"><div class="date-entry" [innerHTML]="post?.summary | slice:0:400"></div>...</a>
-                  <div>
-                    <strong  class="date-entry">Categorías:</strong>
-                    <button class="text-white px-10 py-1 rounded-5 btn btn-secondary" *ngFor="let cat of post.categories" (click)="searchCat(cat)">{{cat}}</button>
-                  </div>
-                  <p class="text-white px-10 py-1 rounded-5 btn btn-secondary"><small>
-                    <i class="fa-solid fa-thumbs-up"></i> {{ post.likes || 0 }} |
-                    <i class="fa-solid fa-thumbs-down"></i> {{ post.dislikes || 0 }}</small>
-                  </p>
-            </div>
-          </div>
+  <div class="results" tabindex="-1">
+    <span role="status">
+      @if (loading) { {{ t('loading') }} }
+      @else if (failed) { {{ t('error') }} }
+      @else if (!results().length) { {{ t('empty') }} }
+      @else { {{ t('posts') }} · {{ start()+1 }}–{{ start()+visible().length }} / {{ results().length }} }
+    </span>
+    @if (failed) { <button (click)="loadPosts()">{{ t('retry') }}</button> }
+    @else if (query() || category() || oldest()) { <button (click)="reset()">{{ t('reset') }}</button> }
+  </div>
+  @for (post of visible(); track post.id) {
+    <article>
+      @if (post.imageUrl) {
+        <a [routerLink]="['/post', post.id]" tabindex="-1" aria-hidden="true">
+          <img [src]="post.imageUrl" loading="lazy" alt="">
+        </a>
+      }
+      <div class="copy">
+        <small>{{ post.date | date }} {{ post.author }}</small>
+        <h2><a [routerLink]="['/post', post.id]">{{ post.title }}</a></h2>
+        <a class="summary" [routerLink]="['/post', post.id]" [innerHTML]="post.summary"></a>
+        <div class="tags">
+          @for (tag of post.categories; track $index) {
+            <button [attr.aria-pressed]="category() === post.keys[$index]"
+              (click)="category.set(category() === post.keys[$index] ? '' : post.keys[$index]); turn(1)">{{ categoryLabel(tag, lang) }}</button>
+          }
+          <small><i class="fa-solid fa-thumbs-up" [attr.aria-label]="t('likes')"></i> {{ post.likes || 0 }}
+            · <i class="fa-solid fa-thumbs-down" [attr.aria-label]="t('dislikes')"></i> {{ post.dislikes || 0 }}</small>
         </div>
       </div>
-  </div>
-</div>
-
-
+    </article>
+  }
+  @if (total() > 1) {
+    <nav [attr.aria-label]="t('posts')">
+      <button [disabled]="page() === 1" (click)="turn(page()-1)" [attr.aria-label]="t('prev')">←</button>
+      <span>{{ t('page') }} {{ page() }} / {{ total() }}</span>
+      <button [disabled]="page() === total()" (click)="turn(page()+1)" [attr.aria-label]="t('next')">→</button>
+    </nav>
+  }
+</section>

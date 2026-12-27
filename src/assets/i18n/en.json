@@ -20,12 +20,34 @@
   "langEn": "ENGLISH",
   "langFr": "FRENCH",
   "search": "Search ...",
+  "archive": {
+    "categories": "Categories",
+    "search": "Search posts",
+    "hint": "Title, content or author",
+    "category": "Category",
+    "all": "All categories",
+    "date": "Publication date",
+    "newest": "Newest first",
+    "oldest": "Oldest first",
+    "loading": "Loading posts…",
+    "error": "Could not load posts.",
+    "empty": "No matching posts.",
+    "retry": "Retry",
+    "posts": "Posts",
+    "reset": "Clear filters",
+    "likes": "Likes",
+    "dislikes": "Dislikes",
+    "page": "Page",
+    "prev": "Previous page",
+    "next": "Next page"
+  },
   "dashboard": {
     "title": "Dashboard Title",
     "desc": "Dashboard Desc"
   },
   "assistantIA": "Germán's assistant",
   "writingIA": "Writing",
+  "unavailableIA": "I couldn’t answer just now. Please try again or explore the four profiles on my résumé.",
   "firstIA": "Hello, how can I assist you?",
   "questionIA": "Ask me anything about German..."
 }

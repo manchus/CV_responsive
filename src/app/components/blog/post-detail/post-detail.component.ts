@@ -1,7 +1,8 @@
+import { categoryLabel } from '../categories';
 import { Component, OnInit, ViewEncapsulation, DestroyRef, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { BlogService } from '../../../services/blog.service';
 import { Post } from '../../../models/post.model';
 import { CommonModule } from '@angular/common';
@@ -13,7 +14,7 @@ import { firstValueFrom } from 'rxjs';
 @Component({
   selector: 'app-post-detail',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [TranslocoModule, CommonModule, FormsModule],
   templateUrl: './post-detail.component.html',
   styleUrls: ['./post-detail.component.css'],
   encapsulation: ViewEncapsulation.None,
@@ -83,6 +84,8 @@ export class PostDetailComponent implements OnInit {
       this.canVote = false;
     }
   }
+
+  readonly categoryLabel = categoryLabel;
 
   searchByCategory(cat: string) {
     this.router.navigate(['/posts'], { queryParams: { category: cat } });

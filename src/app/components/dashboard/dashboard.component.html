@@ -1,0 +1,53 @@
+<header>
+  <div><small>ADMINISTRATION</small><h1>Service overview</h1></div>
+  <button type="button" (click)="refresh.next()" [disabled]="loading">
+    <i class="fa-solid fa-rotate" aria-hidden="true"></i> {{ loading ? 'Updating…' : 'Refresh' }}
+  </button>
+</header>
+@if (error) { <p role="alert">{{ error }}</p> }
+@if (data; as m) {
+  <p class="stamp">{{ m.system.device === 'win32' ? 'Local Windows preview' : m.system.device }} · Updated {{ m.sampledAt | date:'mediumTime' }} · Refreshes every 30 seconds while visible</p>
+  <div class="grid">
+    <article>
+      <h2>Translation budget</h2>
+      <strong>{{ m.translation.used | number }}</strong> / {{ m.translation.limit | number }} characters
+      <progress aria-label="Daily characters reserved" [value]="m.translation.used" [max]="m.translation.limit || 1"></progress>
+      <p>Reserved today · Resets at midnight UTC. Cached translations use no additional characters.</p>
+      <div class="line">Cache hits since start <b>{{ m.cacheHits | number }}</b></div>
+    </article>
+    <article>
+      <h2>AI response time <span>{{ m.busy ? 'Processing' : 'Idle' }}</span></h2>
+      <strong>{{ m.ai.completed ? ((m.ai.totalMs / m.ai.completed / 1000 | number:'1.1-1') + ' s') : '—' }}</strong> average
+      @if (m.ai.recentMs.length) {
+        <div class="bars" role="img" [attr.aria-label]="'Recent inference times in milliseconds: ' + m.ai.recentMs.join(', ')">
+          @for (ms of m.ai.recentMs; track $index) {
+            <i [style.height.%]="100 * ms / peak" [title]="ms / 1000 + ' s'"></i>
+          }
+        </div>
+        <p>Last {{ m.ai.recentMs.length }} · Latest {{ (m.ai.lastMs || 0) / 1000 | number:'1.1-1' }} s</p>
+      } @else { <p>No completed model requests yet.</p> }
+      <div class="line">Direct CV answers <b>{{ m.ai.direct }}</b></div>
+      <div class="line">{{ m.ai.completed }} model replies <b>{{ m.ai.failed }} failed or cancelled</b></div>
+    </article>
+    <article>
+      <h2>Blocked requests</h2>
+      <strong>{{ m.blocked.chat + m.blocked.wakeup + m.blocked.translation + m.blocked.access | number }}</strong> total
+      <div class="line">Translation limits <b>{{ m.blocked.translation }}</b></div>
+      <div class="line">AI limits or busy <b>{{ m.blocked.chat }}</b></div>
+      <div class="line">Wakeup limits <b>{{ m.blocked.wakeup }}</b></div>
+      <div class="line">Access denied (401 / 403) <b>{{ m.blocked.access }}</b></div>
+    </article>
+    <article>
+      <h2>Server resources</h2>
+      <p>{{ m.system.device }} · Up {{ hours(m.system.uptimeSeconds) }}</p>
+      <div class="line">CPU · 5 s <b>{{ m.system.cpuPercent === null ? '—' : m.system.cpuPercent + '%' }}</b></div>
+      <progress aria-label="CPU usage" [value]="m.system.cpuPercent || 0" max="100"></progress>
+      @for (item of [['Memory', m.system.memoryUsed, m.system.memoryTotal], ['Disk', m.system.diskUsed, m.system.diskTotal]]; track $index) {
+        <div class="line">{{ item[0] }} <b>{{ +item[1] / 1073741824 | number:'1.1-1' }} / {{ +item[2] / 1073741824 | number:'1.1-1' }} GiB</b></div>
+        <progress [attr.aria-label]="item[0]" [value]="+item[1]" [max]="+item[2]"></progress>
+      }
+      <div class="line">Temperature <b>{{ m.system.temperatureC === null ? 'Unavailable' : ((m.system.temperatureC | number:'1.0-1') + ' °C') }}</b></div>
+    </article>
+  </div>
+  <p class="stamp">AI, cache and blocked counts since backend start · {{ m.startedAt | date:'medium' }}</p>
+} @else if (!error) { <p role="status">Loading administrator metrics…</p> }

@@ -50,11 +50,11 @@
       </ng-container>
     </div>
 
-    <strong class="date-entry">Categorías:</strong>
+    <strong class="date-entry">{{ 'archive.categories' | transloco }}:</strong>
     <button class="text-white px-10 py-1 rounded-5 btn btn-secondary cat-btn"
       *ngFor="let cat of post?.categories"
       (click)="searchByCategory(cat)">
-        {{ cat }}
+        {{ categoryLabel(cat, currentLang) }}
     </button>
   </div>
   <button class="text-white px-10 py-1 rounded-5 btn btn-secondary"  (click)="likePost()" >

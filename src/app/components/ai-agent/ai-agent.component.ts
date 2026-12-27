@@ -27,40 +27,31 @@ export class AiAgentComponent implements OnInit {
       .selectTranslate('firstIA')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((translation) => {
-        if (this.messages.length === 0) {
+        if (this.messages.length <= 1) {
           this.messages = [{ text: translation, type: 'ai' }];
         }
-      });
-
-    this.myAIService
-      .wakeupLocalAI('online')
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (status) => console.log('AI Status:', status),
-        error: (err) => console.error('AI Wakeup Error:', err),
       });
   }
 
   ask() {
-    if (!this.query.trim()) return;
-    const userMsg = this.query;
+    if (this.isLoading || !this.query.trim()) return;
+    const userMsg = this.query.trim();
     this.messages.push({ text: userMsg, type: 'user' });
     this.query = '';
     this.isLoading = true;
 
     const currentLang = this.transloco.getActiveLang();
     this.myAIService
-      .requestAI(userMsg, currentLang, 'tinyllama')
+      .requestAI(userMsg, currentLang)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (answer) => {
           this.messages.push({ text: answer, type: 'ai' });
           this.isLoading = false;
         },
-        error: (error) => {
-          const errorMessage = error?.message || error || 'Unknown error';
+        error: () => {
           this.messages.push({
-            text: `Error getting AI response: ${errorMessage}`,
+            text: this.transloco.translate('unavailableIA'),
             type: 'error',
           });
           this.isLoading = false;

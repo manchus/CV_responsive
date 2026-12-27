@@ -45,6 +45,9 @@
         </li>
         @if (authService.isAdmin$ | async) {
           <li class="nav-item">
+            <a class="nav-link" routerLink="/admin">Dashboard</a>
+          </li>
+          <li class="nav-item">
             <a class="nav-link" routerLink="/create" routerLinkActive="active">
               Create
             </a>
@@ -103,6 +106,7 @@
             Posts
           </a>
           @if (authService.isAdmin$ | async) {
+            <a class="mobile-nav-btn" routerLink="/admin" data-bs-dismiss="offcanvas">Dashboard</a>
             <a
               class="mobile-nav-btn"
               routerLink="/create"

@@ -20,12 +20,34 @@
   "langEn": "ANGLAIS",
   "langFr": "FRANÇAIS",
   "search": "Rechercher ...",
+  "archive": {
+    "categories": "Catégories",
+    "search": "Rechercher des articles",
+    "hint": "Titre, contenu ou auteur",
+    "category": "Catégorie",
+    "all": "Toutes",
+    "date": "Publication",
+    "newest": "Plus récents",
+    "oldest": "Plus anciens",
+    "loading": "Chargement…",
+    "error": "Impossible de charger les articles.",
+    "empty": "Aucun résultat.",
+    "retry": "Réessayer",
+    "posts": "Articles",
+    "reset": "Effacer les filtres",
+    "likes": "J’aime",
+    "dislikes": "Je n’aime pas",
+    "page": "Page",
+    "prev": "Page précédente",
+    "next": "Page suivante"
+  },
   "dashboard": {
     "title": "Dashboard Title Fr",
     "desc": "Dashboard Desc Fr"
   },
   "assistantIA": "L'assistant de German",
   "writingIA": "En écrivant",
+  "unavailableIA": "Je ne peux pas répondre pour le moment. Réessayez ou consultez les quatre profils de mon CV.",
   "firstIA": "Bonjour, comment puis-je vous aider?",
   "questionIA": "Demandez-moi à propos de German..."
 }

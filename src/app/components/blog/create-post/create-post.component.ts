@@ -1,9 +1,11 @@
+import { categories, categoryLabel } from '../categories';
+import { TranslocoModule } from '@jsverse/transloco';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgIf, NgFor, NgSwitch, NgSwitchCase } from '@angular/common';
 import { Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, Subscription } from 'rxjs';
 import { BlogService } from '../../../services/blog.service';
 import { StorageService } from '../../../services/storage.service';
 import { Post, PostContentBlock } from '../../../models/post.model';
@@ -12,7 +14,7 @@ import { AuthService } from '../../../services/auth.service';
 @Component({
   selector: 'app-create-post',
   standalone: true,
-  imports: [FormsModule, NgIf, NgSwitch, NgFor, NgSwitchCase],
+  imports: [TranslocoModule, FormsModule, NgIf, NgSwitch, NgFor, NgSwitchCase],
   templateUrl: './create-post.component.html',
   styleUrls: ['./create-post.component.css'],
 })
@@ -27,6 +29,8 @@ export class CreatePostComponent {
   summary: string = '';
   isHtml: boolean = false;
   author: string = '';
+  readonly options = categories;
+  readonly categoryLabel = categoryLabel;
   categories: string[] = [];
   selectedFile: File | null = null;
   imageUrl: string | null = null;
@@ -34,6 +38,8 @@ export class CreatePostComponent {
   newBlockType: PostContentBlock['type'] = 'paragraph';
 
   isDragging = false;
+  uploadMessage = '';
+  private currentUpload?: Subscription;
 
 
   onFileSelected(event: any) {
@@ -61,21 +67,23 @@ export class CreatePostComponent {
   }
 
   uploadImage() {
-    if (this.selectedFile) {
-      this.storageService
-        .uploadImage(this.selectedFile)
-        .pipe(takeUntilDestroyed(this.destroyRef))
-        .subscribe(
-          (response: string) => {
-            this.imageUrl = response;
-          },
-          (error) => {
-            console.error('Error uploading image:', error);
-          }
-        );
-    } else {
-      alert('Please select a file.');
-    }
+    if (!this.selectedFile) return;
+    this.currentUpload?.unsubscribe();
+    this.imageUrl = null;
+    this.uploadMessage = 'Uploading…';
+    this.currentUpload = this.storageService.uploadImage(this.selectedFile)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: url => {
+          this.imageUrl = url;
+          this.uploadMessage = 'Image uploaded.';
+        },
+        error: error => {
+          this.uploadMessage = error.status === 401 || error.status === 403
+            ? 'Sign in with the administrator Google account to upload images.'
+            : 'Upload failed. Choose a JPEG, PNG, GIF or WebP up to 5 MB and try again.';
+        },
+      });
   }
 
   async createPost(title: string, author: string, categories: string[]) {
