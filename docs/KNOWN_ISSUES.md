@@ -16,3 +16,7 @@ Priorities are suggested. No failed remediation attempts are recorded except whe
 - Verified in source — ResumeComponent and its PDF builders share experiencesFull and studies. LeftBarComponent also uses SharedService.getStudy. Both affected queries use collectionData ordered by n. Compared with 9a7ad9d, getExperienceWithDetails now applies that ordering, while getStudy already did. Profile and skills use getDocs ordered by id.
 - Hypotheses — missing n fields, listener errors or denied reads. Experience also waits for every details listener. No live data or permissions checked. I-01 concerns admin writes, with no confirmed link. I-03 alone cannot explain missing PDF records.
 - Investigate first — compare sidebar studies and browser errors, then compare authorized read-only counts with and without ordering per language, including nested details access. If records arrive, check component state at export time. No fix attempted.
+
+## I-06 · Medium · AI startup request returns 404
+
+Open production and check the AI wakeup request. MyAIService sends POST /api/ai/wakeup with status online. The external service returns HTTP 404 (Cannot POST) while GET /health returns 200. Check the backend route registration and deployed version before changing the frontend. Chat availability is unverified.
