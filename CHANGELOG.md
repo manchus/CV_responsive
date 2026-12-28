@@ -4,6 +4,8 @@ Selected milestones from Git. Dates refer to commits. Release and deployment sta
 
 ## Unreleased
 
+- Article pages show reading estimates, responsive typography, related posts, localized dates and sharing links. Open the translated summary to request it.
+
 - Search blog content across multiple fields, filter by category and switch publication order. Pages show six posts or three below 576 px. Filters and page are saved in the URL. Category labels follow the language in the list, article and editor.
 
 - Added an owner-only monitoring dashboard for translation usage, AI latency, blocked requests and backend resources.

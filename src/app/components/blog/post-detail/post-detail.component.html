@@ -1,72 +1,84 @@
-<div class="main-entry">
-  <h3 class="blog-title">{{ post?.title }}</h3>
-  <p>
-    <small class="date-entry">{{ post?.createdAt | date }}</small>
-    <strong class="date-entry">&nbsp;&nbsp;Autor:&nbsp;</strong>
-    <small class="date-entry fst-italic fw-lighter">{{ post?.author }}</small>
-  </p>
-  <p>
-    @if (lang != currentLang) {
-       <p>
-        <button class="text-white px-10 py-1 rounded-5 btn btn-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
-           <h5> <i class="fa-solid fa-language"></i> Summary</h5>
-        </button>
-      </p>
-      <div class="collapse" id="collapseExample">
-        <div class="card card-body">
-          @if(summaryTranslated && (translatedLang == currentLang)) {
-            <h4 >{{translatedTitle}} </h4>
-            <div  class="date-entry"  *ngIf="post?.isHtml; else textContentTranslated"  [innerHTML]="summaryTranslated"></div>
-            <ng-template #textContentTranslated>
-              <p class="date-entry">{{ summaryTranslated }}</p>
-            </ng-template>
+<div class="reader" *transloco="let t; prefix: 'article'">
+  <a routerLink="/posts" class="back">← {{ t('back') }}</a>
+  @if (post; as p) {
+    <article>
+      <header>
+        <div class="tools">
+          @for (tag of p.categories; track $index) {
+            <a class="tag" routerLink="/posts" [queryParams]="{category: tag}">{{ categoryLabel(tag, lang) }}</a>
           }
         </div>
+        <h1>{{ p.title }}</h1>
+        <div class="meta">
+          @if (p.author) { <strong>{{ p.author }}</strong> }
+          <time>{{ date }}</time>
+          <span><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ duration }} {{ t('minutes') }}</span>
+        </div>
+      </header>
+      @if (p.isHtml) { <div class="lead" [innerHTML]="p.summary"></div> }
+      @else { <p class="lead">{{ p.summary }}</p> }
+      @if (p.summary && p.lang !== lang) {
+        <details [open]="translating || !!translated || failed" #panel (toggle)="toggle(panel.open,p)">
+          <summary>{{ t('translate') }}</summary>
+          @if (translating) { <span role="status">{{ t('waiting') }}</span> }
+          @if (failed) { <p role="alert">{{ t('error') }}</p> }
+          @if (translated; as tr) {
+            <strong>{{ tr.title }}</strong>
+            @if (p.isHtml) { <div [innerHTML]="tr.summary"></div> }
+            @else { <p>{{ tr.summary }}</p> }
+          }
+        </details>
+      }
+      @if (p.imageUrl) { <img class="cover" [src]="p.imageUrl" alt=""> }
+      <div class="prose">
+        @for (block of p.content; track $index) {
+          @switch (block.type) {
+            @case ('title') { <h2>{{ block.data }}</h2> }
+            @case ('paragraph') { <p>{{ block.data }}</p> }
+            @case ('quote') { <blockquote>{{ block.data }}</blockquote> }
+            @case ('image') {
+              <figure>
+                <img loading="lazy" [src]="block.data.url" [alt]="block.data.caption || ''">
+                <figcaption>{{ block.data.caption }}</figcaption>
+              </figure>
+            }
+            @case ('code') { <pre tabindex="0"><code [attr.data-lang]="block.data.language">{{ block.data.content }}</code></pre> }
+          }
+        }
       </div>
+      <footer>
+        <div class="tools">
+          <strong>{{ t('helpful') }}</strong>
+          <button [disabled]="!canVote" (click)="vote(p,true)" [attr.aria-label]="t('like')">
+            <i class="fa-solid fa-thumbs-up"></i> {{ p.likes || 0 }}
+          </button>
+          <button [disabled]="!canVote" (click)="vote(p,false)" [attr.aria-label]="t('dislike')">
+            <i class="fa-solid fa-thumbs-down"></i> {{ p.dislikes || 0 }}
+          </button>
+          @if (voteFailed) { <span role="alert">{{ t('voteError') }}</span> }
+        </div>
+        <h2>{{ t('share') }}</h2>
+        <div class="tools">
+          <a [href]="linkedin" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+          <a [href]="facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i> Facebook</a>
+          <a [href]="email"><i class="fa-solid fa-envelope"></i> {{ t('email') }}</a>
+          <button (click)="copy()" aria-live="polite"><i class="fa-solid fa-link"></i> {{ t(copied ? 'copied' : 'copy') }}</button>
+        </div>
+        @if (manual) { <label>{{ t('manual') }}<input #link readonly [value]="url" (focus)="link.select()"></label> }
+      </footer>
+    </article>
+    @if (related.length) {
+      <section>
+        <h2>{{ t('related') }}</h2>
+        @for (item of related; track item.id) {
+          <a class="story" [routerLink]="['/post', item.id]">
+            @if (item.imageUrl) { <img [src]="item.imageUrl" alt="" loading="lazy"> }
+            <strong>{{ item.title }}</strong><span aria-hidden="true">→</span>
+          </a>
+        }
+      </section>
     }
-  </p>
-
-
-
-  <img class="image-post"  *ngIf="post?.imageUrl"  [src]="post?.imageUrl"  alt="{{ post?.title }}"/>
-
-  <div  class="date-entry"  *ngIf="post?.isHtml; else textContent"  [innerHTML]="summary"></div>
-  <ng-template #textContent>
-    <p class="date-entry">{{ post?.summary }}</p>
-  </ng-template>
-  <div>
-    <div *ngFor="let block of post?.content">
-      <ng-container [ngSwitch]="block.type">
-          <h2 class="blog-title" *ngSwitchCase="'title'">{{ block.data }}</h2>
-          <p class="blog-paragraph" *ngSwitchCase="'paragraph'">{{ block.data }}</p>
-          <blockquote class="blog-quote" *ngSwitchCase="'quote'">"{{ block.data }}"</blockquote>
-          <div class="text-center" *ngSwitchCase="'image'">
-            <img class="blog-image" [src]="block.data.url" [alt]="block.data.caption" />
-            <small class="blog-image-caption">{{ block.data.caption }}</small>
-          </div>
-          <pre class="blog-code" *ngSwitchCase="'code'">
-            <code [attr.data-lang]="block.data.language">{{ block.data.content }}</code>
-          </pre>
-      </ng-container>
-    </div>
-
-    <strong class="date-entry">{{ 'archive.categories' | transloco }}:</strong>
-    <button class="text-white px-10 py-1 rounded-5 btn btn-secondary cat-btn"
-      *ngFor="let cat of post?.categories"
-      (click)="searchByCategory(cat)">
-        {{ categoryLabel(cat, currentLang) }}
-    </button>
-  </div>
-  <button class="text-white px-10 py-1 rounded-5 btn btn-secondary"  (click)="likePost()" >
-    <i class="fa-solid fa-thumbs-up"></i> {{ likes }}
-  </button>
-  <span>&nbsp;&nbsp;</span>
-  <button class="text-white px-10 py-1 rounded-5 btn btn-secondary"  (click)="dislikePost()">
-    <i class="fa-solid fa-thumbs-down"></i> {{ dislikes }}
-  </button>
+  } @else {
+    <p role="status">{{ t(loading ? 'loading' : 'missing') }}</p>
+  }
 </div>
-
-
-
-
-
