@@ -8,6 +8,18 @@ Explore a multilingual CV, project details, PDF resume, searchable blog and AI a
 2. Supply the two ignored client configuration files described in [environment setup](docs/DEPLOYMENT.md). Use isolated test services for development.
 3. Run `npm start` and open the printed URL. Run `npm test` with Chrome and `npm run build` for production compilation.
 
+### Local dashboard
+
+Run `npm run start:local` from the Angular project to start the Node API and Angular together.
+The backend defaults to `~/IdeaProjects/mycv-backend/node_version`. Set `CV_BACKEND_DIR` to override it.
+Use the configured backend with its dependencies, credentials and `ALLOWED_ORIGINS` including
+`http://localhost:4200`. Keep its secrets outside this repository.
+
+Open [the local dashboard](http://localhost:4200/admin) with the administrator Google account.
+The API binds to 127.0.0.1 on port 31859. The launcher reuses running services and exits if both are
+already running. Otherwise keep the terminal open. Ctrl+C stops only services started by this command.
+The local dashboard reports this computer's metrics. `npm start` still starts Angular alone.
+
 ## Documentation
 
 - Start with [agent instructions](AGENTS.md), [project map](docs/PROJECT_MAP.md), [current state](docs/CURRENT_STATE.md) or [handoff](docs/HANDOFF.md).
