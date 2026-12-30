@@ -1,4 +1,15 @@
 {
+  "portfolio": {
+    "title": "Projets",
+    "all": "Tous les profils",
+    "visit": "Visiter le site",
+    "design": "Conception du site",
+    "backend": "Serveur et IA",
+    "loading": "Chargement des projets…",
+    "empty": "Aucun projet pour ce profil pour le moment.",
+    "error": "Impossible de charger les projets.",
+    "retry": "Réessayer"
+  },
   "entry": "Je développe des applications Web, je transforme les données en rapports et j’aide les utilisateurs à résoudre leurs problèmes techniques. Sélectionnez un profil pour découvrir mon expérience comme développeur full stack, analyste de données, spécialiste en soutien informatique ou analyste en soutien applicatif.",
   "profile": "Profil",
   "profiles":{

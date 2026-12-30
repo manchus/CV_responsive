@@ -1,4 +1,15 @@
 {
+  "portfolio": {
+    "title": "Projects",
+    "all": "All profiles",
+    "visit": "Visit website",
+    "design": "How I built it",
+    "backend": "Backend and AI",
+    "loading": "Loading projects…",
+    "empty": "No projects for this profile yet.",
+    "error": "Could not load projects.",
+    "retry": "Retry"
+  },
   "entry":"I build web applications, turn data into reports, and help users resolve technical issues. Select a profile to explore my experience as a Full Stack Developer, Data Analyst, IT Support Specialist, or Application Support Analyst.",
   "profile": "Profile",
   "profiles":{

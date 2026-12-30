@@ -39,6 +39,11 @@
           </a>
         </li>
         <li class="nav-item">
+          <a class="nav-link" routerLink="/projects" routerLinkActive="active">
+            {{ 'portfolio.title' | transloco }}
+          </a>
+        </li>
+        <li class="nav-item">
           <a class="nav-link" routerLink="/posts" routerLinkActive="active">
             Posts
           </a>
@@ -96,6 +101,14 @@
             data-bs-dismiss="offcanvas"
           >
             {{ 'cv' | transloco }}
+          </a>
+          <a
+            class="mobile-nav-btn"
+            routerLink="/projects"
+            routerLinkActive="active"
+            data-bs-dismiss="offcanvas"
+          >
+            {{ 'portfolio.title' | transloco }}
           </a>
           <a
             class="mobile-nav-btn"

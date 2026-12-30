@@ -1,0 +1,45 @@
+<section *transloco="let t">
+  <h1>{{ t('portfolio.title') }}</h1>
+  <div class="filters" role="group" [attr.aria-label]="t('profile')">
+    <button [attr.aria-pressed]="selected === 'all'" (click)="selected = 'all'">{{ t('portfolio.all') }}</button>
+    @for (role of roles; track role) {
+      <button [attr.aria-pressed]="selected === role" (click)="selected = role">{{ t('profiles.' + role) }}</button>
+    }
+  </div>
+  @if (state$ | async; as state) {
+    @if (state.status === 'loading') {
+      <p role="status">{{ t('portfolio.loading') }}</p>
+    } @else if (state.status === 'error') {
+      <p role="alert">{{ t('portfolio.error') }}</p>
+      <button (click)="retry.next()">{{ t('portfolio.retry') }}</button>
+    } @else {
+      @for (p of visible(state.projects); track p) {
+        <article>
+          <h2>{{ p.title }}</h2>
+          <p>{{ p.summary }}</p>
+          <ul>
+            @for (tool of p.stack; track tool) { <li>{{ tool }}</li> }
+          </ul>
+          <div class="roles">
+            @for (role of roles; track role) {
+              @if (p.roles[role] && (selected === 'all' || selected === role)) {
+                <div>
+                  <h3>{{ t('profiles.' + role) }}</h3>
+                  {{ p.roles[role] }}
+                </div>
+              }
+            }
+          </div>
+          <footer>
+            @if (p.site) { <a [href]="p.site">{{ t('portfolio.visit') }}</a> }
+            @if (p.repository) { <a [href]="p.repository">GitHub</a> }
+            @if (p.articles?.[0]) { <a [routerLink]="['/post', p.articles?.[0]]">{{ t('portfolio.design') }}</a> }
+            @if (p.articles?.[1]) { <a [routerLink]="['/post', p.articles?.[1]]">{{ t('portfolio.backend') }}</a> }
+          </footer>
+        </article>
+      } @empty {
+        <p role="status">{{ t('portfolio.empty') }}</p>
+      }
+    }
+  }
+</section>
