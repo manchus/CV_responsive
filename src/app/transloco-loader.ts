@@ -7,7 +7,7 @@ export class TranslocoHttpLoader implements TranslocoLoader {
     private http = inject(HttpClient);
 
     getTranslation(lang: string) {
-        return this.http.get<Translation>(`/assets/i18n/${lang}.json?v=c33d8e4`);
+        return this.http.get<Translation>(`/assets/i18n/${lang}.json?v=infrastructure-3`);
     }
 }
 

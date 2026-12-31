@@ -26,7 +26,7 @@ const urls = [];
 const pages = new Map();
 for (const lang of languages) {
   const rows = await list('hv_' + lang + '/projects/project', ['n', 'caseStudy.title', 'caseStudy.summary']);
-  for (const path of ['resume', 'posts', 'projects']) add(path);
+  for (const path of ['resume', 'posts', 'projects', 'infrastructure']) add(path);
   for (const row of rows) {
     const slug = projects[row.fields?.n?.stringValue];
     const study = row.fields?.caseStudy?.mapValue.fields;

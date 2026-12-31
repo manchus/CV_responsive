@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { EMPTY, Subject, catchError, exhaustMap, finalize, fromEvent, merge, of, startWith, switchMap, timer } from 'rxjs';
+import { EMPTY, Subject, catchError, exhaustMap, finalize, filter, fromEvent, merge, of, startWith, switchMap, timer } from 'rxjs';
 import { AuthService } from '../../services/auth.service';
 import { Metrics, MetricsService } from '../../services/metrics.service';
 
@@ -30,7 +30,7 @@ export class DashboardComponent {
         }
         return fromEvent(document, 'visibilitychange').pipe(
           startWith(null),
-          switchMap(() => document.hidden ? EMPTY : merge(timer(0, 30000), this.refresh)),
+          switchMap(() => document.hidden ? EMPTY : merge(timer(0, 300000).pipe(filter(() => !this.error)), this.refresh)),
           exhaustMap(() => {
             this.loading = true;
             return this.service.read().pipe(

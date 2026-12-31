@@ -1,0 +1,81 @@
+<section *transloco="let t; let lang = currentLang; prefix: 'infra'">
+  <small class="label">{{ t('nav') }}</small>
+  <h1>{{ t('title') }}</h1>
+  <p>{{ t('intro') }}</p>
+  @if (samples | async; as s) {
+    <div class="cards">
+      <article>
+        <h2>Node.js API</h2>
+        <strong [class.bad]="s.latest && s.latest.ms === null">{{ t(!s.latest ? 'wait' : s.latest.ms === null ? 'fail' : 'ok') }}</strong>
+        <small>{{ s.latest?.at | date:'HH:mm:ss' }}</small>
+      </article>
+      <article>
+        <h2>{{ t('time') }}</h2>
+        <strong>{{ s.latest?.ms ?? '—' }} <small>ms</small></strong>
+        <small>GET /health</small>
+      </article>
+      <article>
+        <h2>Cloud Firestore</h2>
+        @if (database | async; as db) {
+          <strong [class.bad]="!db.ok">{{ t(db.ok ? 'ok' : 'fail') }}</strong>
+          <small>{{ db.at | date:'HH:mm:ss' }}</small>
+        } @else { <strong>{{ t('wait') }}</strong> }
+      </article>
+    </div>
+    @if (s.latest && s.latest.ms === null) {
+      <p>{{ t(s.paused ? 'paused' : 'delay') }}</p>
+      @if (clock | async; as now) {
+        <button type="button" [disabled]="now - s.latest.at < 60000" (click)="health.retry()">
+          {{ t('retry') }}
+          @if (now - s.latest.at < 60000) { · {{ (60000 - now + s.latest.at) / 1000 | number:'1.0-0' }} s }
+        </button>
+      }
+    }
+    <article class="history">
+      <h2>{{ t('history') }} · {{ s.passed }}/{{ s.rows.length }}</h2>
+      <div class="bars" aria-hidden="true">
+        @for (r of s.rows; track r.at) {
+          <span [class.missed]="r.ms === null" [style.height.%]="r.ms === null ? 100 : 100 * r.ms / s.peak"></span>
+        }
+      </div>
+      <small>{{ t('note') }}</small>
+      <details>
+        <summary>{{ t('log') }}</summary>
+        @for (r of s.rows; track r.at) {
+          <div>{{ r.at | date:'HH:mm:ss' }} · {{ r.ms === null ? t('fail') : r.ms + ' ms' }}</div>
+        }
+      </details>
+    </article>
+  }
+  <h2 id="architecture">{{ t('architecture') }}</h2>
+  <div class="diagram" role="group" aria-labelledby="architecture">
+    <div class="routes">
+      @for (route of routes; track route.id) {
+        <button type="button" [attr.aria-pressed]="route === current" (click)="select(route)">
+          {{ t(route.id) }}
+        </button>
+      }
+    </div>
+    <div class="map">
+      @for (edge of edges; track edge.id) {
+        <span aria-hidden="true" class="wire {{ edge.id }}" [style.grid-area]="edge.id" [class.on]="current.path.includes(edge.to)">
+          <i class="fa-solid fa-chevron-{{ edge.direction }}"></i>
+        </span>
+      }
+      @for (node of nodes; track node.id) {
+        <button type="button" class="node {{ node.id }}" [style.grid-area]="node.id" [class.on]="current.path.includes(node.id)"
+          [attr.aria-pressed]="active === node.id" (click)="inspect(node.id)">
+          <i class="fa-solid {{ node.icon }}" aria-hidden="true"></i>
+          {{ node.name }}
+          <small>{{ t(node.id + 'Role') }}</small>
+        </button>
+      }
+    </div>
+    <div class="explain" aria-live="polite">
+      <strong>{{ t(current.id) }}</strong>
+      <p>{{ t(current.id + 'Flow') }}</p>
+      <div><b>{{ t(active + 'Role') }}</b> · {{ t(active) }}</div>
+    </div>
+  </div>
+  <a [routerLink]="['/', lang, 'projects', 'interactive-cv']">{{ t('more') }} →</a>
+</section>

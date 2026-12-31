@@ -2,11 +2,21 @@
 
 Selected milestones from Git. Dates refer to commits. Release and deployment status are unknown.
 
+## Cloudflare and public infrastructure
+
+- Added the public infrastructure dashboard and interactive architecture diagram in English, French and Spanish. The frontend connects to the Raspberry Pi API over Cloudflare Tunnel.
+
+- The blog editor checks post limits before writing, prevents simultaneous submissions and keeps drafts visible after access errors.
+
 ## Live content
 
 - Projects features the personal website and Hospital Management System in English, Spanish and French across all four professional profiles.
 
 ## Unreleased
+
+- Added an interactive architecture diagram with four request paths and localized service descriptions.
+
+- Added a public infrastructure dashboard with recent browser measurements and an interactive description of the stack in three languages.
 
 - Added localized project links, article sharing previews and a multilingual sitemap.
 

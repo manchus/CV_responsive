@@ -10,6 +10,8 @@ npm start selects development. Use the URL printed by the CLI. npm run watch reb
 
 ## Hosting
 
+Set `environment.backendUrl` to `https://api.germanherrera.co` in the ignored production environment and export `backendUrl = environment.backendUrl`. Omit the local metrics override. Run `node scripts/check-tunnel.mjs` before release. The optional `--functional` flag consumes a translation and an AI request. Hosting publishes the Angular client only. Cloudflare Tunnel connects the API hostname to the Pi.
+
 For a frontend-only release, use Node 24 and run `npm run build:hosting` and `node scripts/check-seo.mjs --online`, then `firebase deploy --config firebase.hosting.json --only hosting --project moncv-47e4d` with authorization. This publishes only dist/responsive/browser with SPA fallback. Check the public domain against the built index, localized HTML and translations. Rebuild and redeploy after publishing or editing content. The generator reads public Firestore fields. Add translated article previews to src/app/services/previews.ts or the original title and summary are used. Keep cleanUrls enabled. The default framework configuration below is separate.
 
 1. Complete [checks](TESTING.md). Verify .firebaserc mappings and firebase.json with the owner. Two source-based Hosting entries exist, one explicit site with an index.html catch-all and us-east1 framework backend, another targeting responsive. Confirm the intended entry and framework build behavior.

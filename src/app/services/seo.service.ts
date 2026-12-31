@@ -16,7 +16,7 @@ export class SeoService {
       const lang = this.i18n.getActiveLang();
       const path = parts.join('/');
       document.documentElement.lang = lang;
-      if (['resume', 'projects', 'posts'].includes(path)) {
+      if (['resume', 'projects', 'posts', 'infrastructure'].includes(path)) {
         this.update(path, lang);
       } else if (document.querySelector('link[rel="canonical"]')?.getAttribute('href')
           !== preview(path, lang).url) {
@@ -31,7 +31,7 @@ export class SeoService {
 
   switchLanguage(lang: string) {
     const url = this.router.url.replace(/^\/(en|fr|es)\//, '/');
-    if (/^\/(resume|projects|posts|post)(?:[/?#]|$)/.test(url)) {
+    if (/^\/(resume|projects|posts|post|infrastructure)(?:[/?#]|$)/.test(url)) {
       void this.router.navigateByUrl('/' + lang + url);
     } else {
       document.documentElement.lang = lang;

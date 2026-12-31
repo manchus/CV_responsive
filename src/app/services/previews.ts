@@ -3,6 +3,11 @@ export const languages = ['en', 'es', 'fr'];
 export const projects: Record<string, string> = { '1': 'interactive-cv', '3': 'hms' };
 
 const copy: Record<string, string[][]> = {
+  infrastructure: [
+    ['How this site runs', 'Explore the Angular frontend, Firestore database and Raspberry Pi backend with live browser checks.'],
+    ['Cómo funciona este sitio', 'Explora Angular, Firestore y el servidor Raspberry Pi con comprobaciones en vivo desde tu navegador.'],
+    ['Comment fonctionne ce site', 'Découvrez Angular, Firestore et le serveur Raspberry Pi avec des vérifications en direct depuis votre navigateur.']
+  ],
   resume: [
     ['Professional CV', 'Explore my work in full-stack development, data analysis, IT support and application support in Montréal.'],
     ['Currículum profesional', 'Conoce mi experiencia en desarrollo full stack, análisis de datos, soporte técnico y soporte de aplicaciones en Montreal.'],

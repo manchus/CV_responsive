@@ -17,6 +17,6 @@ Priorities are suggested. No failed remediation attempts are recorded except whe
 - Hypotheses — missing n fields, listener errors or denied reads. Experience also waits for every details listener. No live data or permissions checked. I-01 concerns admin writes, with no confirmed link. I-03 alone cannot explain missing PDF records.
 - Investigate first — compare sidebar studies and browser errors, then compare authorized read-only counts with and without ordering per language, including nested details access. If records arrive, check component state at export time. No fix attempted.
 
-## I-06 · Medium · AI startup request returns 404
+## I-06 · Resolved on backend · AI startup returned 404
 
-Open production and check the AI wakeup request. MyAIService sends POST /api/ai/wakeup with status online. The external service returns HTTP 404 (Cannot POST) while GET /health returns 200. Check the backend route registration and deployed version before changing the frontend. Chat availability is unverified.
+The previous backend accepted GET only. POST now returns 200. Full-context chat timed out after 80 seconds in ES and FR. With shorter excerpts the Angular project question returned correct answers in 23–25 seconds in all three languages through ngrok. Monitor cold starts and broader question coverage.

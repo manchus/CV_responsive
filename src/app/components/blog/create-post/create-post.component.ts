@@ -39,6 +39,19 @@ export class CreatePostComponent {
 
   isDragging = false;
   uploadMessage = '';
+  publishing = false;
+  publishError = '';
+
+  get validationError(): string {
+    if (!this.title.trim() || this.title.trim().length > 200) return 'Enter a title of 1–200 characters.';
+    if (this.author.trim().length > 100) return 'Shorten the author name to 100 characters.';
+    if (this.summary.length > 100000) return 'Shorten the summary to 100,000 characters.';
+    if (this.categories.length > 20) return 'Select up to 20 categories.';
+    if (this.contentBlock.length > 200) return 'Use up to 200 content blocks.';
+    if (!this.imageUrl) return 'Add an image and wait for the upload to finish.';
+    if (!/^https?:\/\/\S+$/.test(this.imageUrl) || this.imageUrl.length > 2048) return 'Invalid image link. Upload the image again.';
+    return '';
+  }
   private currentUpload?: Subscription;
 
 
@@ -86,19 +99,18 @@ export class CreatePostComponent {
       });
   }
 
-  async createPost(title: string, author: string, categories: string[]) {
-    if (!this.imageUrl) {
-      alert('Please add an image');
-      return;
-    }
+  async onSubmit(): Promise<void> {
+    if (this.publishing || this.validationError || !this.imageUrl) return;
+    this.publishing = true;
+    this.publishError = '';
     try {
       const post: Post = {
-        title,
+        title: this.title.trim(),
         content: this.contentBlock,
         summary: this.summary,
-        author: author || 'Anonymous',
+        author: this.author.trim() || 'Anonymous',
         imageUrl: this.imageUrl,
-        categories,
+        categories: this.categories,
         isHtml: this.isHtml,
         lang: 'en',
         likes: 0,
@@ -106,19 +118,20 @@ export class CreatePostComponent {
         createdAt: new Date(),
         updatedAt: new Date(),
       };
+      if (!await firstValueFrom(this.authService.isAdmin$)) {
+        this.publishError = 'Could not verify administrator access. Check your connection and Google sign-in, then retry.';
+        return;
+      }
       await this.blogService.createPost(post);
-      this.router.navigate(['/posts']);
     } catch (error) {
-      console.error('Error publishing the post:', error);
-    }
-  }
-
-  async onSubmit(): Promise<void> {
-    if (!await firstValueFrom(this.authService.isAdmin$)) {
-      await this.router.navigate(['/login'], { queryParams: { returnUrl: '/create' } });
+      this.publishError = (error as {code?: string})?.code === 'permission-denied'
+        ? 'Firestore denied this post. Check your administrator account and post fields. Your draft is still here.'
+        : 'Could not publish. Check your connection and retry. Your draft is still here.';
       return;
+    } finally {
+      this.publishing = false;
     }
-    await this.createPost(this.title, this.author, this.categories);
+    await this.router.navigate(['/posts']);
   }
 
   async quit(): Promise<void> {

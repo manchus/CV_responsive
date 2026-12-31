@@ -3,8 +3,6 @@ import { CommonModule } from '@angular/common';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { Observable } from 'rxjs';
-import { HealthCheckService } from '../../services/health-check.service';
 import { SharedService } from '../../services/shared.service';
 
 @Component({
@@ -18,9 +16,7 @@ export class LeftBarComponent {
   private destroyRef = inject(DestroyRef);
   private translocoService = inject(TranslocoService);
   private service = inject(SharedService);
-  private healthCheckService = inject(HealthCheckService);
 
-  isServerRunning$: Observable<boolean> = this.healthCheckService.isServerRunning$;
   studies: any[] = [];
   currentLang: string = this.translocoService.getActiveLang();
 

@@ -2,22 +2,9 @@
   <div class="container-fluid px-3">
     <div class="d-flex align-items-center gap-2">
       <a class="navbar-brand m-0" [routerLink]="['/', currentLang, 'resume']">German Herrera</a>
-      @if (isServerRunning$ | async) {
-        <a
-          class="server-status-link"
-          routerLink="/login"
-          title="Backend online — click to sign in"
-          aria-label="Backend online"
-        >
-          <span class="server-status running"></span>
-        </a>
-      } @else {
-        <span
-          class="server-status"
-          title="Backend offline"
-          aria-label="Backend offline"
-        ></span>
-      }
+      <a class="server-status-link" routerLink="/login" aria-label="Admin" title="Admin">
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+      </a>
     </div>
 
     <button
@@ -46,6 +33,11 @@
         <li class="nav-item">
           <a class="nav-link" [routerLink]="['/', currentLang, 'posts']" routerLinkActive="active">
             Posts
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/', currentLang, 'infrastructure']" routerLinkActive="active">
+            {{ 'infra.nav' | transloco }}
           </a>
         </li>
         @if (authService.isAdmin$ | async) {
@@ -117,6 +109,10 @@
             data-bs-dismiss="offcanvas"
           >
             Posts
+          </a>
+          <a class="mobile-nav-btn" [routerLink]="['/', currentLang, 'infrastructure']"
+             routerLinkActive="active" data-bs-dismiss="offcanvas">
+            {{ 'infra.nav' | transloco }}
           </a>
           @if (authService.isAdmin$ | async) {
             <a class="mobile-nav-btn" routerLink="/admin" data-bs-dismiss="offcanvas">Dashboard</a>

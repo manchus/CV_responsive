@@ -53,7 +53,9 @@
       </div>
       <p role="status">{{ uploadMessage }}</p>
     </div>
-    <button type="button" class="btn btn-secondary" [disabled]="!imageUrl" (click)="onSubmit()"><i class="fa-solid fa-bookmark"></i>&nbsp;Post</button>&nbsp;
+    <p *ngIf="validationError" role="status">{{ validationError }}</p>
+    <p *ngIf="publishError && !validationError" role="alert" class="text-danger">{{ publishError }}</p>
+    <button type="button" class="btn btn-secondary" [disabled]="publishing || !!validationError" (click)="onSubmit()"><i class="fa-solid fa-bookmark"></i>&nbsp;{{ publishing ? 'Publishing…' : 'Post' }}</button>&nbsp;
     <button class="btn btn-info" (click)="quit()"><i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp;Quit</button>
   </div>
   <br />

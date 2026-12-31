@@ -141,17 +141,7 @@
   text-decoration: none;
 }
 
-.server-status {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: #dc3545;
-  display: inline-block;
-}
-
-.server-status.running {
-  background-color: #198754;
-}
+.server-status-link { padding: .45rem; color: var(--primary-color); font-size: .8rem; }
 
 .navbar-toggler-icon {
   background-image: none !important;

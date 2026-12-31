@@ -4,9 +4,9 @@
     <i class="fa-solid fa-rotate" aria-hidden="true"></i> {{ loading ? 'Updating…' : 'Refresh' }}
   </button>
 </header>
-@if (error) { <p role="alert">{{ error }}</p> }
+@if (error) { <p role="alert">{{ error }} Automatic checks paused until Refresh.</p> }
 @if (data; as m) {
-  <p class="stamp">{{ m.system.device === 'win32' ? 'Local Windows preview' : m.system.device }} · Updated {{ m.sampledAt | date:'mediumTime' }} · Refreshes every 30 seconds while visible</p>
+  <p class="stamp">{{ m.system.device === 'win32' ? 'Local Windows preview' : m.system.device }} · Updated {{ m.sampledAt | date:'mediumTime' }} · Refreshes every five minutes while visible</p>
   <div class="grid">
     <article>
       <h2>Translation budget</h2>

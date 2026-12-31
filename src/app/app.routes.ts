@@ -3,6 +3,10 @@ import { authGuard } from './auth.guard';
 
 const pages: Routes = [
   {
+    path: 'infrastructure',
+    loadComponent: () => import('./components/infrastructure/infrastructure.component').then(m => m.InfrastructureComponent),
+  },
+  {
     path: 'resume',
     loadComponent: () =>
       import('./components/resume/resume.component').then(
