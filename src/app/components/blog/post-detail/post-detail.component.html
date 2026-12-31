@@ -1,11 +1,11 @@
 <div class="reader" *transloco="let t; prefix: 'article'">
-  <a routerLink="/posts" class="back">← {{ t('back') }}</a>
+  <a [routerLink]="['/', lang, 'posts']" class="back">← {{ t('back') }}</a>
   @if (post; as p) {
     <article>
       <header>
         <div class="tools">
           @for (tag of p.categories; track $index) {
-            <a class="tag" routerLink="/posts" [queryParams]="{category: tag}">{{ categoryLabel(tag, lang) }}</a>
+            <a class="tag" [routerLink]="['/', lang, 'posts']" [queryParams]="{category: tag}">{{ categoryLabel(tag, lang) }}</a>
           }
         </div>
         <h1>{{ p.title }}</h1>
@@ -71,7 +71,7 @@
       <section>
         <h2>{{ t('related') }}</h2>
         @for (item of related; track item.id) {
-          <a class="story" [routerLink]="['/post', item.id]">
+          <a class="story" [routerLink]="['/', lang, 'post', item.id]">
             @if (item.imageUrl) { <img [src]="item.imageUrl" alt="" loading="lazy"> }
             <strong>{{ item.title }}</strong><span aria-hidden="true">→</span>
           </a>

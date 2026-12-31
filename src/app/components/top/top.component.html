@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-lg bg-transparent py-2">
   <div class="container-fluid px-3">
     <div class="d-flex align-items-center gap-2">
-      <a class="navbar-brand m-0" routerLink="/resume">German Herrera</a>
+      <a class="navbar-brand m-0" [routerLink]="['/', currentLang, 'resume']">German Herrera</a>
       @if (isServerRunning$ | async) {
         <a
           class="server-status-link"
@@ -34,17 +34,17 @@
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav ms-3">
         <li class="nav-item">
-          <a class="nav-link" routerLink="/resume" routerLinkActive="active">
+          <a class="nav-link" [routerLink]="['/', currentLang, 'resume']" routerLinkActive="active">
             {{ 'cv' | transloco }}
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/projects" routerLinkActive="active">
+          <a class="nav-link" [routerLink]="['/', currentLang, 'projects']" routerLinkActive="active">
             {{ 'portfolio.title' | transloco }}
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/posts" routerLinkActive="active">
+          <a class="nav-link" [routerLink]="['/', currentLang, 'posts']" routerLinkActive="active">
             Posts
           </a>
         </li>
@@ -96,7 +96,7 @@
         <nav class="mobile-nav mb-4" aria-label="Mobile navigation">
           <a
             class="mobile-nav-btn"
-            routerLink="/resume"
+            [routerLink]="['/', currentLang, 'resume']"
             routerLinkActive="active"
             data-bs-dismiss="offcanvas"
           >
@@ -104,7 +104,7 @@
           </a>
           <a
             class="mobile-nav-btn"
-            routerLink="/projects"
+            [routerLink]="['/', currentLang, 'projects']"
             routerLinkActive="active"
             data-bs-dismiss="offcanvas"
           >
@@ -112,7 +112,7 @@
           </a>
           <a
             class="mobile-nav-btn"
-            routerLink="/posts"
+            [routerLink]="['/', currentLang, 'posts']"
             routerLinkActive="active"
             data-bs-dismiss="offcanvas"
           >

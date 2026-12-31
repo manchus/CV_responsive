@@ -35,14 +35,14 @@
   @for (post of visible(); track post.id) {
     <article>
       @if (post.imageUrl) {
-        <a [routerLink]="['/post', post.id]" tabindex="-1" aria-hidden="true">
+        <a [routerLink]="['/', lang, 'post', post.id]" tabindex="-1" aria-hidden="true">
           <img [src]="post.imageUrl" loading="lazy" alt="">
         </a>
       }
       <div class="copy">
         <small>{{ post.date | date }} {{ post.author }}</small>
-        <h2><a [routerLink]="['/post', post.id]">{{ post.title }}</a></h2>
-        <a class="summary" [routerLink]="['/post', post.id]" [innerHTML]="post.summary"></a>
+        <h2><a [routerLink]="['/', lang, 'post', post.id]">{{ post.title }}</a></h2>
+        <a class="summary" [routerLink]="['/', lang, 'post', post.id]" [innerHTML]="post.summary"></a>
         <div class="tags">
           @for (tag of post.categories; track $index) {
             <button [attr.aria-pressed]="category() === post.keys[$index]"

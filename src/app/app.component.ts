@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { SeoService } from './services/seo.service';
 import { RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SharedService } from './services/shared.service';
@@ -28,6 +29,7 @@ import { AvailableLanguages } from './transloco-config';
   styleUrl: './app.component.css',
 })
 export class AppComponent implements OnInit {
+  private seo = inject(SeoService);
   private destroyRef = inject(DestroyRef);
   private translocoService = inject(TranslocoService);
   private service = inject(SharedService);
@@ -149,6 +151,6 @@ export class AppComponent implements OnInit {
   }
 
   mnuLang(lang: string) {
-    this.translocoService.setActiveLang(lang);
+    this.seo.switchLanguage(lang);
   }
 }

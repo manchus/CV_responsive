@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './auth.guard';
 
-export const routes: Routes = [
+const pages: Routes = [
   {
     path: 'resume',
     loadComponent: () =>
@@ -27,6 +27,15 @@ export const routes: Routes = [
         (m) => m.PostDetailComponent
       ),
   },
+  {
+    path: 'projects/:slug',
+    loadComponent: () => import('./components/projects/projects.component').then(m => m.ProjectsComponent),
+  }
+];
+
+export const routes: Routes = [
+  ...pages,
+  ...['en', 'es', 'fr'].flatMap(lang => pages.map(page => ({ ...page, path: lang + '/' + page.path }))),
   {
     path: 'admin',
     canActivate: [authGuard],

@@ -19,7 +19,7 @@ import { AvailableLanguages, AvailablesLanguages } from './transloco-config';
 
 export function initializeTransloco(translocoService: TranslocoService) {
   return () => {
-    const browserLang = navigator.language.split('-')[0];
+    const browserLang = location.pathname.match(/^\/(en|es|fr)\//)?.[1] ?? navigator.language.split('-')[0];
     const availableLangs = translocoService.getAvailableLangs() as string[];
     if (availableLangs.includes(browserLang)) {
       translocoService.setActiveLang(browserLang);

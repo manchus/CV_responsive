@@ -6,6 +6,7 @@
     "start": "ng serve",
     "start:local": "node scripts/start-local.mjs",
     "build": "ng build",
+    "build:hosting": "npm run build && node scripts/seo.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

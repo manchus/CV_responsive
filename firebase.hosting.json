@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "cleanUrls": true,
     "site": "moncv-47e4d",
     "public": "dist/responsive/browser",
     "ignore": ["**/.*", "**/node_modules/**"],

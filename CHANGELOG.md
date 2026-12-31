@@ -8,6 +8,8 @@ Selected milestones from Git. Dates refer to commits. Release and deployment sta
 
 ## Unreleased
 
+- Added localized project links, article sharing previews and a multilingual sitemap.
+
 - The HMS project includes four screenshots with English, Spanish and French captions, a zoomable viewer and keyboard and swipe navigation.
 - Article pages show reading estimates, responsive typography, related posts, localized dates and sharing links. Open the translated summary to request it.
 

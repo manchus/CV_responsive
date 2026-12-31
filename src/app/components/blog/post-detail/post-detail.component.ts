@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { catchError, distinctUntilChanged, forkJoin, from, map, of, Subscription, switchMap } from 'rxjs';
+import { SeoService } from '../../../services/seo.service';
 import { BlogService } from '../../../services/blog.service';
 import { TranslationService } from '../../../services/translation.service';
 import { Post } from '../../../models/post.model';
@@ -43,6 +44,7 @@ export function recommendations(post: Post, posts: Post[]) {
   styleUrls: ['./post-detail.component.css']
 })
 export class PostDetailComponent {
+  private seo = inject(SeoService);
   private blog = inject(BlogService);
   private translator = inject(TranslationService);
   private translation?: Subscription;
@@ -70,6 +72,7 @@ export class PostDetailComponent {
   constructor() {
     inject(TranslocoService).langChanges$.pipe(takeUntilDestroyed()).subscribe(lang => {
       this.lang = lang;
+      if (this.post) this.share(this.post);
       this.clearTranslation();
       this.formatDate();
     });
@@ -92,17 +95,22 @@ export class PostDetailComponent {
       this.canVote = !this.voted.has(post.id);
       this.duration = minutes(post);
       this.formatDate();
-      this.url = 'https://germanherrera.co/post/' + encodeURIComponent(post.id);
-      const link = encodeURIComponent(this.url);
-      this.linkedin = 'https://www.linkedin.com/sharing/share-offsite/?url=' + link;
-      this.facebook = 'https://www.facebook.com/sharer/sharer.php?u=' + link;
-      this.email = 'mailto:?subject=' + encodeURIComponent(post.title) + '&body=' + link;
+      this.share(post);
       window.scrollTo(0, 0);
       this.archive ??= this.blog.getPosts().catch(() => []);
       this.archive.then(posts => {
         if (this.post === post) this.related = recommendations(post, posts);
       });
     });
+  }
+
+  private share(post: Post) {
+    const data = this.seo.update('post/' + encodeURIComponent(post.id!), this.lang, post.title, post.summary, post.imageUrl);
+    this.url = data.url;
+    const link = encodeURIComponent(this.url);
+    this.linkedin = 'https://www.linkedin.com/sharing/share-offsite/?url=' + link;
+    this.facebook = 'https://www.facebook.com/sharer/sharer.php?u=' + link;
+    this.email = 'mailto:?subject=' + encodeURIComponent(data.name) + '&body=' + link;
   }
 
   private formatDate() {

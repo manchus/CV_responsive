@@ -1,6 +1,9 @@
-<section *transloco="let t">
+<section *transloco="let t; let lang = currentLang">
   <h1>{{ t('portfolio.title') }}</h1>
-  <div class="filters" role="group" [attr.aria-label]="t('profile')">
+  @if (slug) {
+    <a [routerLink]="['/', lang, 'projects']">← {{ t('portfolio.title') }}</a>
+  }
+  <div [hidden]="slug" class="filters" role="group" [attr.aria-label]="t('profile')">
     <button [attr.aria-pressed]="selected === 'all'" (click)="selected = 'all'">{{ t('portfolio.all') }}</button>
     @for (role of roles; track role) {
       <button [attr.aria-pressed]="selected === role" (click)="selected = role">{{ t('profiles.' + role) }}</button>
@@ -15,7 +18,11 @@
     } @else {
       @for (p of visible(state.projects); track p) {
         <article>
-          <h2>{{ p.title }}</h2>
+          <h2>
+            @if (!slug && p.slug) {
+              <a [routerLink]="['/', lang, 'projects', p.slug]">{{ p.title }}</a>
+            } @else { {{ p.title }} }
+          </h2>
           <p>{{ p.summary }}</p>
           @if (p.projectName === 'HMS') {
             <app-project-gallery />
@@ -36,8 +43,8 @@
           <footer>
             @if (p.site) { <a [href]="p.site">{{ t('portfolio.visit') }}</a> }
             @if (p.repository) { <a [href]="p.repository">GitHub</a> }
-            @if (p.articles?.[0]) { <a [routerLink]="['/post', p.articles?.[0]]">{{ t('portfolio.design') }}</a> }
-            @if (p.articles?.[1]) { <a [routerLink]="['/post', p.articles?.[1]]">{{ t('portfolio.backend') }}</a> }
+            @if (p.articles?.[0]) { <a [routerLink]="['/', lang, 'post', p.articles?.[0]]">{{ t('portfolio.design') }}</a> }
+            @if (p.articles?.[1]) { <a [routerLink]="['/', lang, 'post', p.articles?.[1]]">{{ t('portfolio.backend') }}</a> }
           </footer>
         </article>
       } @empty {
