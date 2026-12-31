@@ -1,0 +1,40 @@
+<ng-container *transloco="let t">
+  <div class="gallery" role="group" [attr.aria-label]="t('portfolio.gallery.title')">
+    @for (slide of slides; track slide.src; let i = $index) {
+      <button type="button" aria-haspopup="dialog" (click)="select(i, frame); viewer.showModal()">
+        <span class="preview">
+          <img [src]="slide.src" loading="lazy" alt="">
+          <i class="fas fa-expand" aria-hidden="true"></i>
+        </span>
+        {{ t(slide.label) }}
+      </button>
+    }
+  </div>
+  <dialog #viewer [attr.aria-label]="t('portfolio.gallery.title')"
+    (keydown.arrowleft)="!zoomed && select(index - 1, frame)"
+    (keydown.arrowright)="!zoomed && select(index + 1, frame)">
+    <header>
+      <span aria-live="polite" aria-atomic="true">{{ index + 1 }} / {{ slides.length }} · {{ t(slides[index].label) }}</span>
+      <button type="button" (click)="viewer.close()" autofocus [attr.aria-label]="t('portfolio.gallery.close')">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div #frame class="frame" [class.zoomed]="zoomed" tabindex="0"
+      (touchstart)="begin($event)" (touchend)="swipe($event, frame)">
+      @if (viewer.open) {
+        <img [src]="slides[index].src" [alt]="t(slides[index].label)">
+      }
+    </div>
+    <footer>
+      <button type="button" (click)="select(index - 1, frame)" [attr.aria-label]="t('portfolio.gallery.previous')">
+        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" (click)="zoomed = !zoomed; frame.scrollTo(0, 0)">
+        {{ t(zoomed ? 'portfolio.gallery.fit' : 'portfolio.gallery.zoom') }}
+      </button>
+      <button type="button" (click)="select(index + 1, frame)" [attr.aria-label]="t('portfolio.gallery.next')">
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+      </button>
+    </footer>
+  </dialog>
+</ng-container>

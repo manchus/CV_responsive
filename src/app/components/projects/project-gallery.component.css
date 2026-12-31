@@ -1,0 +1,61 @@
+:host { display: block; margin-block: 1.2rem; container-type: inline-size; }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+button {
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: .75rem;
+  min-height: 44px;
+  min-width: 44px;
+}
+button:focus-visible, .frame:focus-visible { outline: 3px solid #30bcb4; outline-offset: 2px; }
+.gallery button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 .6rem;
+  gap: .55rem;
+  font-size: .9rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+.gallery button:hover { border-color: var(--primary-color); }
+.preview { position: relative; width: 100%; aspect-ratio: 4/3; background: #e8eff4; }
+.preview img { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
+.preview i {
+  position: absolute;
+  bottom: .4rem;
+  right: .4rem;
+  background: #08273de6;
+  color: white;
+  padding: .35rem;
+  border-radius: .4rem;
+}
+dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 1rem;
+  width: min(96vw, 90rem);
+  height: 94vh;
+  height: 94dvh;
+  color: white;
+  background: #0a263e;
+  overscroll-behavior: contain;
+}
+dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
+dialog::backdrop { background: #03101dc9; }
+header, footer { display: flex; align-items: center; gap: .5rem; padding: .5rem .8rem; }
+header { justify-content: space-between; }
+footer { justify-content: center; }
+dialog button { background: #173e58; border-color: #638196; padding: .4rem .75rem; }
+dialog button:hover { background: #006861; }
+.frame { overflow: auto; background: #041729; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
+.frame img { width: 100%; height: 100%; object-fit: contain; }
+.zoomed { touch-action: auto; }
+.zoomed img { display: block; width: auto; min-width: 125%; max-width: none; height: auto; }
+.zoomed img[src$="mobile.png"] { min-width: min(125%, 42rem); }
+@container (max-width: 40rem) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

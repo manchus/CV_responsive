@@ -17,6 +17,9 @@
         <article>
           <h2>{{ p.title }}</h2>
           <p>{{ p.summary }}</p>
+          @if (p.projectName === 'HMS') {
+            <app-project-gallery />
+          }
           <ul>
             @for (tool of p.stack; track tool) { <li>{{ tool }}</li> }
           </ul>

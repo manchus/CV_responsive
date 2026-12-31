@@ -15,3 +15,6 @@ Paths below start in `src/` unless indicated.
 | environments | Ignored client settings, see [setup](DEPLOYMENT.md) |
 
 At root, angular.json defines targets, package.json defines scripts, tsconfig files govern compilation and firebase.json selects rules, indexes and hosting. Tests sit beside source. See [validation](TESTING.md).
+
+Portfolio at /projects → src/app/components/projects, SharedService.getProjects and [Firestore schema](DATABASE.md).
+The HMS card uses project-gallery.component, local PNGs in src/assets/img/projects/hms and portfolio.gallery labels in each translation file.

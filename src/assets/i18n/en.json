@@ -1,5 +1,17 @@
 {
   "portfolio": {
+    "gallery": {
+      "title": "HMS screenshots",
+      "dashboard": "Dashboard",
+      "patients": "Patient directory",
+      "mobile": "Mobile record",
+      "login": "Sign in",
+      "close": "Close gallery",
+      "previous": "Previous screenshot",
+      "next": "Next screenshot",
+      "zoom": "Zoom in",
+      "fit": "Fit to screen"
+    },
     "title": "Projects",
     "all": "All profiles",
     "visit": "Visit website",

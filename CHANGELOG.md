@@ -2,10 +2,13 @@
 
 Selected milestones from Git. Dates refer to commits. Release and deployment status are unknown.
 
+## Live content
+
+- Projects features the personal website and Hospital Management System in English, Spanish and French across all four professional profiles.
+
 ## Unreleased
 
-- Projects presents the personal website in English, Spanish and French with four professional profile filters.
-
+- The HMS project includes four screenshots with English, Spanish and French captions, a zoomable viewer and keyboard and swipe navigation.
 - Article pages show reading estimates, responsive typography, related posts, localized dates and sharing links. Open the translated summary to request it.
 
 - Search blog content across multiple fields, filter by category and switch publication order. Pages show six posts or three below 576 px. Filters and page are saved in the URL. Category labels follow the language in the list, article and editor.

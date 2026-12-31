@@ -4,10 +4,12 @@ import { RouterLink } from '@angular/router';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { catchError, combineLatest, defer, map, of, startWith, Subject, switchMap } from 'rxjs';
 import { SharedService } from '../../services/shared.service';
+import { ProjectGalleryComponent } from './project-gallery.component';
 
 const roles = ['dev', 'db', 'tech', 'appsupport'] as const;
 type Role = typeof roles[number];
 interface CaseStudy {
+  projectName?: string;
   title: string;
   summary: string;
   stack: string[];
@@ -19,7 +21,7 @@ interface CaseStudy {
 
 @Component({
   standalone: true,
-  imports: [AsyncPipe, RouterLink, TranslocoModule],
+  imports: [AsyncPipe, RouterLink, TranslocoModule, ProjectGalleryComponent],
   templateUrl: './projects.component.html',
   styleUrls: ['./projects.component.css']
 })
@@ -34,8 +36,10 @@ export class ProjectsComponent {
     switchMap(([lang]) => defer(() => this.service.getProjects('hv_' + lang)).pipe(
       map(rows => ({
         status: 'ready',
-        projects: rows.map(row => row.caseStudy as CaseStudy | undefined)
-          .filter((p): p is CaseStudy => !!(p?.title && p.summary && p.roles && Array.isArray(p.stack)))
+        projects: rows.filter(row => {
+          const p = row.caseStudy;
+          return p?.title && p.summary && p.roles && Array.isArray(p.stack);
+        }).map(row => ({ ...row.caseStudy, projectName: row.nom } as CaseStudy))
       })),
       startWith({ status: 'loading', projects: [] as CaseStudy[] }),
       catchError(() => of({ status: 'error', projects: [] as CaseStudy[] }))

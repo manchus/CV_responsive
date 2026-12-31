@@ -1,5 +1,17 @@
 {
   "portfolio": {
+    "gallery": {
+      "title": "Capturas del sistema hospitalario",
+      "dashboard": "Panel de control",
+      "patients": "Lista de pacientes",
+      "mobile": "Ficha en móvil",
+      "login": "Inicio de sesión",
+      "close": "Cerrar galería",
+      "previous": "Captura anterior",
+      "next": "Captura siguiente",
+      "zoom": "Ampliar",
+      "fit": "Ajustar a la pantalla"
+    },
     "title": "Proyectos",
     "all": "Todos los perfiles",
     "visit": "Visitar el sitio",
